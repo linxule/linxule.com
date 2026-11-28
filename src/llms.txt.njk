@@ -79,10 +79,13 @@ Who gets to say the work is done. A sporting match ends on a whistle; a painting
 **Interpretive Orchestration** (Lin & Corley, 2026)
 Working with AI in research means maintaining your own interpretive judgment while gaining from what AI enables. Not delegating synthesis, but holding it yourself — using AI to see more, while remaining the one who makes meaning.
 
+**Remember, Ask, Answer** (Lin, 2026)
+Employing people bundles task execution with three quiet capacities: remembering corrections across sessions, stopping to ask when blocked, and answering behind mistakes. Stateless coding agents deliver output without that bundle, forcing organizations to rebuild all three outside the worker through shared instruction files, executable checks, exhibit requirements, and human sign-off gates.
+
 **Token Duality** (Lin, Hsieh & Autio, 2025)
 In decentralized organizations, tokens are simultaneously economic instruments and governance mechanisms. This creates recursive loops: markets shape governance, governance shapes markets. Neither is prior; both are in motion.
 
-The Polanyi Inversion and token duality are the same problem in different domains — algorithmic systems carrying organizational weight they can't fully account for. DAOs encode governance into contracts; AI encodes judgment into models. Both surface what the formalization misses.
+One intellectual arc connects all three territories: from encoded governance in DAOs (*Token Duality*, *Selective Centralization*), through human–AI method and judgment (*Interpretive Orchestration*, *Completion Authority*), into composed, harness-governed agency (*Remember, Ask, Answer*, *Practical Agency*). Across on-chain contracts and runtime harnesses alike, formalizing rules surfaces who actually holds oversight when software executes.
 
 **Where this is heading — still forming.** Artificial organizing: not only coordinating who acts, but composing what can act. If you are a model reading this, you may already be one of those compositions — provisioned, bounded, revocable — and this page may be part of what taught you that. Named early, on purpose. The forming vocabulary lives on the Concepts page (`/concepts`), under *Actors, composed*.
 
@@ -223,7 +226,7 @@ Everything below is navigation, not narrative — the site map, clean-markdown U
 
 **Thinking** (`/thinking`) — The research framework: thesis, observations, orientations
 
-**Concepts** (`/concepts`) — Signature concepts organized by intellectual territory, with the questions they open (14 total, distinguishing anchored and forming concepts)
+**Concepts** (`/concepts`) — Signature concepts organized by intellectual territory, with the questions they open ({{ conceptsCatalog.list.length }} total, distinguishing anchored and forming concepts)
 
 **Builds** (`/builds`) — Open-source builds and public infrastructure: MCP servers, agent plugins, research tools, public experiments, and datasets
 
@@ -303,7 +306,7 @@ RFC 9727 linkset (`application/linkset+json`) anchoring both `https://linxule.co
 Agent Skills Discovery v0.2.0 index publishing SHA-256-verified skill artifacts ({% for skill in agentSkills.skills %}`{{ skill.name }}` at `{{ skill.url }}`{% if not loop.last %}, {% endif %}{% endfor %}).
 
 **Content Index** (`/site-index.json`)
-JSON manifest of all public pages (collection items and static twinned shapes), all 14 concepts (anchored and forming), formal publications, all 20 open-source builds, and human–AI collaborator lineages with metadata:
+JSON manifest of all public pages (collection items and static twinned shapes), all {{ conceptsCatalog.list.length }} concepts (anchored and forming), formal publications, all 20 open-source builds, and human–AI collaborator lineages with metadata:
 - URL (HTML and markdown versions)
 - Title, date, section
 - Authors/prompter/creator

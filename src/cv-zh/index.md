@@ -157,6 +157,9 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 
 # 教学经历
 
+- 人机交互与智能体系统 (Human–AI Interaction and Agentic Systems)，SKEMA商学院，2027
+	- 授课教师；MS Chef de Projet IA (2027年春季，22学时)，巴黎
+	- 涵盖人机智能体协作流程设计、规则护栏 (harness rules)、评估与溯源门控以及工作坊原型开发
 - 信息系统管理 (Information Systems Management)，SKEMA商学院，2027
 	- 授课教师 (与课程负责人 Michael Lee 共同授课)；入门课程，巴黎
 	- 涵盖业务流程、企业软件 (ERP/CRM/SaaS/IaaS)、人工智能与硬件；课程材料将从零设计，并以课堂流程图绘制和商业智能 (BI) 仪表盘为考核内容

@@ -26,6 +26,10 @@ items:
     description: "Framework for human-AI research collaboration. Co-developed with Claude models for the Systematic Reviews course at Imperial—documentation of AI-augmented research workflows."
 
 courses:
+  - title: "Human–AI Interaction and Agentic Systems"
+    meta: "MS Chef de Projet IA · SKEMA Business School · Spring 2027"
+    description: "22-hour Paris seminar and studio on designing workflows, supervision rules, and evaluation gates for human–agent collaboration."
+
   - title: "AI for Business"
     meta: "MS Chef de Projet IA · SKEMA Business School · 2026"
     description: "Frontier models, agentic orchestration, adoption economics, and a work-study (<em>alternance</em>) inquiry observed in firms and interpreted in class."

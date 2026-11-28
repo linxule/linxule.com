@@ -95,6 +95,22 @@ description: "Peer-reviewed papers and preprints by Xule Lin, with self-hosted f
         max-width: var(--measure-own);
     }
 
+    .papers-section-title {
+        font-family: var(--font-mono);
+        font-size: var(--size-label);
+        letter-spacing: var(--tracking-quiet);
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin: 3.5rem 0 1.25rem;
+        font-weight: 400;
+    }
+
+    .papers-note {
+        font-size: var(--size-entry);
+        color: var(--ink);
+        font-style: italic;
+    }
+
     .papers-footer {
         margin-top: 4rem;
         padding-top: 2rem;
@@ -137,6 +153,30 @@ description: "Peer-reviewed papers and preprints by Xule Lin, with self-hosted f
             <span class="ref">{{ paper.data.indexReference | safe }}</span>
         </li>
         {%- endfor %}
+    </ul>
+
+    <h2 class="papers-section-title">Selected working papers &amp; prize research</h2>
+    <ul class="papers-list">
+        <li class="paper-entry">
+            <span class="paper-entry-kicker">Academy of Management Journal · 2nd-round R&amp;R</span>
+            <span class="papers-note">Curating Entrepreneurial Possibilities</span>
+            <span class="ref">Weiss, T., Rindova, V., McClellan, B., &amp; Lin, X., with Corley, K. G. Quantitative-to-qualitative AI-augmented grounded theory study (title paraphrased for blind review).</span>
+        </li>
+        <li class="paper-entry">
+            <span class="paper-entry-kicker">2024 SMS Annual Conference · PhD Paper Prize Winner</span>
+            <span class="papers-note">Tokens' Dual Role in DAOs: Enabling Collective Governance and Shaping Outcomes</span>
+            <span class="ref">Lin, X., Hsieh, Y.-Y., &amp; Autio, E. Longitudinal trace analysis of 24.9M governance words across MakerDAO, Synthetix, and Compound.</span>
+        </li>
+        <li class="paper-entry">
+            <span class="paper-entry-kicker">Imperial Business School · 2026 Professor Mike Wright Memorial Prize</span>
+            <span class="papers-note">Rethinking Organizational Design: Token-Enabled Coordination and Governance Adaptation in DAOs</span>
+            <span class="ref">Lin, X. (2025 doctoral dissertation, Imperial College London).</span>
+        </li>
+        <li class="paper-entry">
+            <span class="paper-entry-kicker">Working manuscript · 2025 ERA:AI Fellowship Finalist</span>
+            <span class="papers-note">AI Organizational Preferences</span>
+            <span class="ref">Lin, X. Evaluating how language models reason about authority and organizational structure via AISI Inspect.</span>
+        </li>
     </ul>
 
     <footer class="papers-footer">

@@ -133,9 +133,9 @@ describe("global data catalogs", () => {
     expect(seriesCatalog.bySlug.seam.companion?.link).toBe("/tsm/");
   });
 
-  test("conceptsCatalog joins all 14 concepts (7 anchored + 4 grounded + 3 forming) with canonical slashless URLs", () => {
-    expect(conceptsCatalog.list).toHaveLength(14);
-    expect(conceptsCatalog.anchoredCount).toBe(7);
+  test("conceptsCatalog joins all 15 concepts (8 anchored + 4 grounded + 3 forming) with canonical slashless URLs", () => {
+    expect(conceptsCatalog.list).toHaveLength(15);
+    expect(conceptsCatalog.anchoredCount).toBe(8);
     expect(conceptsCatalog.groundedCount).toBe(4);
     expect(conceptsCatalog.formingCount).toBe(3);
     expect(conceptsCatalog.territories).toHaveLength(4);

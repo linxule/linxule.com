@@ -12,6 +12,7 @@ thesis: "Naming is how you make a noticing portable."
 thesis_continued:
   - "These are handles for things I keep seeing"
   - "in the work, in the organizations, in the collaboration."
+  - "They move along one arc: encoded governance in DAOs, interpretive orchestration in human–AI inquiry, and composed, rule-governed agency inside runtime work."
   - "Some have arguments behind them. Some are still forming."
   - text: "The name travels ahead of the understanding."
     accident: true
@@ -39,12 +40,17 @@ territories:
         oneliner: "Who gets to say the work is done — the call no external scorer can make for you."
         essay: "/writing/loom-xviii-the-end-of-positivism"
 
+      - term: "Remember, Ask, Answer"
+        oneliner: "Supervising coding agents moves cross-session memory, honest escalation, and accountable sign-off out of the worker into external rules."
+        essay: "/writing/remember-ask-answer"
+
     questions:
       - "How do you notice when fluency outruns understanding?"
       - "What if the medium shapes the meaning, not just the message?"
       - "Who holds the synthesis?"
       - "What gets blocked when you optimize for the local maximum?"
       - "Who gets to say the work is done — and what happens when the whistle is gone?"
+      - "What happens to supervision when execution splits from memory, escalation, and legal liability?"
 
   - name: "Agency and interaction"
     concepts:

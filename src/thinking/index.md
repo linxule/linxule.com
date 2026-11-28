@@ -68,4 +68,5 @@ orientations:
   - "What if the writing is the method?"
   - "Who holds the synthesis?"
   - "If a machine can say when a sonnet is finished but not when an inquiry has seen enough, what does that leave for you to decide?"
+  - "When a worker forgets tomorrow, improvises past a broken check, and cannot answer for a failure, what has to be built outside the worker?"
 ---

@@ -156,6 +156,9 @@ I develop organizational theory for the *algorithmic age*, examining how organiz
 
 # Teaching
 
+- Human–AI Interaction and Agentic Systems, SKEMA Business School, 2027
+	- Instructor; MS Chef de Projet IA (Spring 2027, 22 hours), Paris
+	- Covers human–agent workflow design, harness rules, evaluation and provenance gates, and studio prototyping
 - Information Systems Management, SKEMA Business School, 2027
 	- Instructor (with course lead Michael Lee); intro course, Paris
 	- Covers business processes, enterprise software (ERP/CRM/SaaS/IaaS), AI, and hardware; materials to be designed from scratch, with in-class flowcharting and BI-dashboard assessments
