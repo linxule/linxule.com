@@ -10,3 +10,6 @@
 
 /writing/attachments/*
   Cache-Control: public, max-age=31536000, immutable
+
+https://linxule-com-preview.linxule.workers.dev/*
+  X-Robots-Tag: noindex, nofollow

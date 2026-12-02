@@ -140,6 +140,16 @@ check_accept() {
     reasons="${reasons}vary='${got_vary}'(missing Accept) "
   fi
 
+  if [[ "$want_ct" == "text/markdown" ]]; then
+    local page_path="${path%.md}" links
+    [[ "$page_path" != "/index" ]] || page_path=/
+    links=$(parse_header "$headers" "Link")
+    if [[ "$links" != *"<https://linxule.com${page_path}>; rel=\"canonical\""* || "$links" != *'rel="llms-txt"'* ]]; then
+      ok=0
+      reasons="${reasons}missing canonical or discovery link "
+    fi
+  fi
+
   if [[ "$ok" -eq 1 ]]; then
     if [[ "$require_vary" == "yes" ]]; then
       pass "accept $path [Accept: $accept] → 200 $got_ct (Vary: $got_vary)"
@@ -239,6 +249,10 @@ check_redirect /for-ai         301 /llms.txt
 
 echo
 echo "--- [8] Legacy archives & projects ---"
+artifact_path=/making/artifacts/artifact-2026-07-26-the-equation-remembers-where-it-folded
+check_redirect /making/artifacts/the-equation-remembers-where-it-folded/ 301 "$artifact_path"
+check_redirect /making/artifacts/the-equation-remembers-where-it-folded 301 "$artifact_path"
+check_endpoint HEAD "$artifact_path" 200 "text/html"
 check_redirect /sitemap                      301 /sitemap.xml
 check_redirect /resume                       301 /cv
 check_redirect /talkmap                      301 /talks
@@ -287,7 +301,8 @@ for neg_path in / /cv /writing /papers /builds /connect; do
   check_accept "$neg_path" "text/markdown" "text/markdown" "yes"
   check_accept "$neg_path" "text/html"     "text/html"     "no"
 done
-check_endpoint GET /cv.md 200 "text/markdown" "" "GET /cv.md (direct twin)"
+check_accept /cv.md "*/*" "text/markdown" "yes"
+check_accept /index.md "*/*" "text/markdown" "yes"
 
 echo
 echo "--- [14] Agent discovery & static endpoints ---"
@@ -377,24 +392,26 @@ done
 
 echo
 echo "--- [20] Preview vs. production X-Robots-Tag guard ---"
-root_headers=$(fetch_headers HEAD /)
-root_robots=$(parse_header "$root_headers" "X-Robots-Tag")
-root_robots_lower=$(printf '%s' "$root_robots" | tr '[:upper:]' '[:lower:]')
-if [[ "$BASE_HOST" == *.workers.dev ]]; then
-  if [[ "$root_robots_lower" == *"noindex"* ]]; then
-    pass "preview guard on ${BASE_HOST}: X-Robots-Tag='${root_robots}'"
+for guard_path in / /assets/css/main.css; do
+  root_headers=$(fetch_headers HEAD "$guard_path")
+  root_robots=$(parse_header "$root_headers" "X-Robots-Tag")
+  root_robots_lower=$(printf '%s' "$root_robots" | tr '[:upper:]' '[:lower:]')
+  if [[ "$BASE_HOST" == *.workers.dev ]]; then
+    if [[ "$root_robots_lower" == *"noindex"* ]]; then
+      pass "preview guard on ${BASE_HOST}${guard_path}: X-Robots-Tag='${root_robots}'"
+    else
+      fail "preview guard on ${BASE_HOST}${guard_path}: expected X-Robots-Tag containing noindex, got '${root_robots}'"
+    fi
+  elif [[ "$BASE_HOST" == "linxule.com" ]]; then
+    if [[ "$root_robots_lower" != *"noindex"* ]]; then
+      pass "production guard on ${BASE_HOST}${guard_path}: no X-Robots-Tag noindex (got '${root_robots:-<absent>}')"
+    else
+      fail "production guard on ${BASE_HOST}${guard_path}: unexpected X-Robots-Tag='${root_robots}'"
+    fi
   else
-    fail "preview guard on ${BASE_HOST}: expected X-Robots-Tag containing noindex, got '${root_robots}'"
+    echo "INFO  custom host '${BASE_HOST}' — skipping .workers.dev / linxule.com X-Robots-Tag assertion (got '${root_robots:-<absent>}')"
   fi
-elif [[ "$BASE_HOST" == "linxule.com" ]]; then
-  if [[ "$root_robots_lower" != *"noindex"* ]]; then
-    pass "production guard on ${BASE_HOST}: no X-Robots-Tag noindex (got '${root_robots:-<absent>}')"
-  else
-    fail "production guard on ${BASE_HOST}: unexpected X-Robots-Tag='${root_robots}'"
-  fi
-else
-  echo "INFO  custom host '${BASE_HOST}' — skipping .workers.dev / linxule.com X-Robots-Tag assertion (got '${root_robots:-<absent>}')"
-fi
+done
 
 echo
 echo "=== RESULT: ${PASS} passed, ${FAIL} failed ==="

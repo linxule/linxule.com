@@ -106,6 +106,14 @@ function parseSingleByteRange(rangeHeader: string, total: number): ByteRangeResu
   return { kind: 'range', start, end: Math.min(parsedEnd, total - 1) };
 }
 
+function appendMarkdownCanonical(headers: Headers, mdPath: string) {
+  const pagePath = mdPath.slice(0, -3);
+  if (MD_PATHS.test(pagePath)) {
+    const canonicalPath = pagePath === '/index' ? '/' : pagePath;
+    headers.append('Link', `<https://linxule.com${canonicalPath}>; rel="canonical"`);
+  }
+}
+
 async function finalizeAssetResponse(
   request: Request,
   pathname: string,
@@ -162,6 +170,7 @@ async function finalizeAssetResponse(
   }
 
   if (isDirectMarkdown && assetRes.status === 200) {
+    appendMarkdownCanonical(headers, pathname);
     const bytes = new Uint8Array(await assetRes.arrayBuffer());
     const estTokens = estimateMarkdownTokens(bytes.byteLength);
     headers.delete('content-encoding');
@@ -265,6 +274,7 @@ export default {
         headers.set('Vary', 'Accept');
         headers.set('Access-Control-Allow-Origin', '*');
         headers.set('Link', DISCOVERY_LINK_HEADER);
+        appendMarkdownCanonical(headers, mdPath);
         applySecurityHeaders(headers);
         if (isPreviewHost) {
           headers.set('X-Robots-Tag', 'noindex, nofollow');

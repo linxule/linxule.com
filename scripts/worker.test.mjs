@@ -111,8 +111,8 @@ async function runWorker(urlOrPath, { method = 'GET', accept, headers = {}, rout
 }
 
 describe('eleventy/redirects.mjs — REDIRECTS & matchRedirect', () => {
-  it('contains all 57 frozen redirect rules with valid shape', () => {
-    expect(REDIRECTS.length).toBe(57);
+  it('contains all frozen redirect rules with valid shape', () => {
+    expect(REDIRECTS.length).toBe(58);
     expect(Object.isFrozen(REDIRECTS)).toBe(true);
     for (const rule of REDIRECTS) {
       expect(Object.isFrozen(rule)).toBe(true);
@@ -122,7 +122,7 @@ describe('eleventy/redirects.mjs — REDIRECTS & matchRedirect', () => {
     }
   });
 
-  it('agrees 100% with path-to-regexp match() across all 57 redirect rules and negative probes', () => {
+  it('agrees 100% with path-to-regexp match() across all redirect rules and negative probes', () => {
     const ptrCompiled = REDIRECTS.map((rule) => ({
       rule,
       matches: match(rule.source, {
@@ -321,7 +321,9 @@ describe('worker.ts — RFC 9110 Accept: text/markdown negotiation', () => {
     expect(response.headers.get('cache-control')).toBe(PAGE_CACHE_CONTROL);
     expect(response.headers.get('vary')).toBe('Accept');
     expect(response.headers.get('access-control-allow-origin')).toBe('*');
-    expect(response.headers.get('link')).toBe(DISCOVERY_LINK_HEADER);
+    expect(response.headers.get('link')).toBe(
+      DISCOVERY_LINK_HEADER + ', <https://linxule.com/writing/example>; rel="canonical"',
+    );
     expect(response.headers.get('x-robots-tag')).toBeNull();
     expect(await response.text()).toBe('# Example\n');
     expect(calls).toHaveLength(1);
@@ -434,7 +436,9 @@ describe('worker.ts — RFC 9110 Accept: text/markdown negotiation', () => {
     expect(head.response.status).toBe(200);
     expect(head.response.headers.get('content-type')).toBe('text/markdown; charset=utf-8');
     expect(head.response.headers.get('vary')).toBe('Accept');
-    expect(head.response.headers.get('link')).toBe(DISCOVERY_LINK_HEADER);
+    expect(head.response.headers.get('link')).toBe(
+      DISCOVERY_LINK_HEADER + ', <https://linxule.com/cv>; rel="canonical"',
+    );
     expect(await head.response.text()).toBe('');
     expect(head.calls).toHaveLength(1);
     expect(head.calls[0].pathname).toBe('/cv.md');
@@ -475,7 +479,9 @@ describe('worker.ts — discovery headers, Content-Type overrides, HEAD, and pre
     const { response } = await runWorker(pathname);
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe(expectedType);
-    expect(response.headers.get('link')).toBe(DISCOVERY_LINK_HEADER);
+    expect(response.headers.get('link')).toBe(pathname === '/cv.md'
+      ? DISCOVERY_LINK_HEADER + ', <https://linxule.com/cv>; rel="canonical"'
+      : DISCOVERY_LINK_HEADER);
     expect(response.headers.get('cache-control')).toBe(PAGE_CACHE_CONTROL);
     expect(response.headers.get('vary')).toBe('Accept');
     expect(response.headers.get('access-control-allow-origin')).toBe('*');

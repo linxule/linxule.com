@@ -13,6 +13,11 @@ export const DISCOVERY_LINK_HEADER =
 
 export const REDIRECTS = Object.freeze([
   Object.freeze({
+    source: "/making/artifacts/the-equation-remembers-where-it-folded",
+    destination: "/making/artifacts/artifact-2026-07-26-the-equation-remembers-where-it-folded",
+    statusCode: 301,
+  }),
+  Object.freeze({
     source: "/favicon.ico",
     destination: "/assets/favicon.svg",
     statusCode: 301,
