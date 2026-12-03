@@ -198,26 +198,13 @@ description: "Peer-reviewed papers and preprints by Xule Lin, with self-hosted f
 
         <h2 class="entries-group-label">Selected working papers &amp; prize research</h2>
         <ul class="entries-list">
+            {%- for wp in workingPapers %}
             <li class="entry">
-                <span class="entry-meta">Academy of Management Journal · 2nd-round R&amp;R</span>
-                <span class="entry-title">Curating Entrepreneurial Possibilities</span>
-                <span class="entry-ref">Weiss, T., Rindova, V., McClellan, B., &amp; Lin, X., with Corley, K. G. Quantitative-to-qualitative AI-augmented grounded theory study (title paraphrased for blind review).</span>
+                <span class="entry-meta">{{ wp.kicker }}</span>
+                <span class="entry-title">{{ wp.title }}</span>
+                <span class="entry-ref">{{ wp.ref }}</span>
             </li>
-            <li class="entry">
-                <span class="entry-meta">2024 SMS Annual Conference · PhD Paper Prize Winner</span>
-                <span class="entry-title">Tokens' Dual Role in DAOs: Enabling Collective Governance and Shaping Outcomes</span>
-                <span class="entry-ref">Lin, X., Hsieh, Y.-Y., &amp; Autio, E. Longitudinal trace analysis of 24.9M governance words across MakerDAO, Synthetix, and Compound.</span>
-            </li>
-            <li class="entry">
-                <span class="entry-meta">Imperial Business School · 2026 Professor Mike Wright Memorial Prize</span>
-                <span class="entry-title">Rethinking Organizational Design: Token-Enabled Coordination and Governance Adaptation in DAOs</span>
-                <span class="entry-ref">Lin, X. (2025 doctoral dissertation, Imperial College London).</span>
-            </li>
-            <li class="entry">
-                <span class="entry-meta">Working manuscript · 2025 ERA:AI Fellowship Finalist</span>
-                <span class="entry-title">AI Organizational Preferences</span>
-                <span class="entry-ref">Lin, X. Evaluating how language models reason about authority and organizational structure via AISI Inspect.</span>
-            </li>
+            {%- endfor %}
         </ul>
     </div>
 

@@ -201,10 +201,9 @@ BASE_URL=https://linxule.com bun run verify:live # Verify live production contra
   not a secret.
 - **Cloudflare Workers + Static Assets**: Production runs directly on Cloudflare Workers + Static Assets (`wrangler.jsonc`, `worker.ts`, `eleventy/redirects.mjs`, `src/_headers`, with `upload_source_maps: true`, `206 Partial Content` byte-range streaming for `/assets/artifacts/*` media, `x-markdown-tokens`, `HSTS` + `nosniff` security headers parity, and a single manual Cloudflare Web Analytics beacon in `src/_includes/layouts/base.njk` with RUM `auto_install: false`, `lite: false`), while `mcp/` deploys separately as the `linxule-mcp` Cloudflare Worker (bound via `env.SITE` → `linxule-com`) only when Worker code changes. Git auto-deployment is not used — `git push origin main` deploys nothing, the Verify workflow is on-demand (`gh workflow run verify.yml`) and runs on pull requests, and production is built and deployed from a detached worktree (`.deploy-worktree`).
   Follow [Publishing and rollback](./docs/publishing.md) for the detached-worktree
-  checklist, live verification, instant `wrangler rollback --env ""`, and the
-  7–14 day warm Vercel fallback window (`commandForIgnoringBuildStep: "exit 0"`
-  on Vercel `linxule-com`; `scripts/vercel-retention.sh` is already scoped
-  exclusively to `research-memex`).
+  checklist, live verification, and instant `wrangler rollback --env ""`
+  (`scripts/vercel-retention.sh` is scoped exclusively to `research-memex`;
+  the legacy Vercel `linxule-com` fallback project was retired on 2026-12-03).
 
 ## Verification and maintenance
 

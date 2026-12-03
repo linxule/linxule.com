@@ -64,7 +64,7 @@ Git auto-deploy is not used: `git push` deploys nothing. Every production releas
 
    For post-release and monthly live-surface verification across both `linxule.com` and `research-memex.org` (origin Markdown negotiation, `/.well-known/*`, `isitagentready.com` via `bun run seo:agentready` in Research Memex, Cloudflare zone hardening checks, IndexNow, and Google Search Console via `scripts/gsc/query.py --site ...`), follow `~/Documents/GitHub/research-memex/handbook/procedures/release-and-surface-audit.md`.
 
-## Rollback and warm Vercel fallback window
+## Rollback
 
 ### Instant Cloudflare rollback
 
@@ -78,11 +78,7 @@ BASE_URL=https://linxule.com bun run verify:live
 
 Confirm `https://linxule.com/.build-manifest.json` reports the expected rolled-back `head` and `fingerprint`.
 
-### 7–14 day warm Vercel fallback window
-
-For **7–14 days after the Cloudflare cutover**, keep the last verified Vercel production deployment of `linxule-com` — **`dpl_JCgDAczUVGMh1pD7vjg6RBjdH9EC`** on `linxules-projects` (`prj_KYGjrsiyQVCOEiLMdIkaWAKc9aiK`, frozen with `commandForIgnoringBuildStep: "exit 0"` so `git push` never builds on Vercel) — intact as a warm origin fallback. Do not delete the Vercel project or prune `dpl_JCgDAczUVGMh1pD7vjg6RBjdH9EC` until Cloudflare observability, GSC coverage, and live surface checks remain clean across the soak window.
-
-If a platform-level Cloudflare Workers incident requires falling back to Vercel during that window, detach `linxule.com` and `www.linxule.com` from the `linxule-com` Worker custom domains so the zone routes back to the Vercel origin (allow 1–5 minutes for edge cache flush). `scripts/vercel-retention.sh` is already scoped exclusively to `research-memex`; once the 7–14 day soak window closes cleanly, simply retire the Vercel `linxule-com` project.
+*(The post-cutover Vercel `linxule-com` fallback project `prj_KYGjrsiyQVCOEiLMdIkaWAKc9aiK` was retired on 2026-12-03 after a clean soak window on Cloudflare Workers.)*
 
 ## Vercel deployment retention (`research-memex`)
 
@@ -98,7 +94,7 @@ bun scripts/deployment-retention.mjs --project research-memex --auto --apply
 
 The helper uses the installed authenticated `vercel api` CLI, never runs inside `build`, `verify`, or CI, deletes only older unaliased READY production deployments, and stops without retrying if production or aliases changed, a build is in flight, or an extra READY preview requires review.
 
-A weekly launchd job on the primary Mac (`com.xulelin.vercel-retention`, Mondays 09:30, wrapper `scripts/vercel-retention.sh` installed at `~/.local/bin/vercel-retention.sh`, log `~/.local/log/vercel-retention.log`) is already scoped to run **only** `research-memex` (`bun scripts/deployment-retention.mjs --project research-memex --auto --apply`). `linxule-com` stays frozen on Vercel at its 2 warm fallback deployments (`commandForIgnoringBuildStep: "exit 0"`) until post-soak decommission.
+A weekly launchd job on the primary Mac (`com.xulelin.vercel-retention`, Mondays 09:30, wrapper `scripts/vercel-retention.sh` installed at `~/.local/bin/vercel-retention.sh`, log `~/.local/log/vercel-retention.log`) is already scoped to run **only** `research-memex` (`bun scripts/deployment-retention.mjs --project research-memex --auto --apply`).
 
 **Vercel storage metering note (for `research-memex` and remaining Vercel projects):** Vercel Deployment Storage counts build output for retained deployments *plus* deployments in the 30-day recovery hold ("Recently Deleted Deployments"), so pruning keeps rollback lists legible rather than lowering the meter inside the current 30-day period. Vercel's own expiration on team projects is set to 1 day (with a non-writable 10-deployment floor on Hobby and aliased-deployment protection). Research Memex's `vercel.json` suppresses Git-triggered deploys on `mcp-worker`, `dependabot/**`, and `codex/**`.
 
