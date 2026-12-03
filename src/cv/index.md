@@ -235,6 +235,7 @@ I develop organizational theory for the *algorithmic age*, examining how organiz
 # Reviewing
 
 - Ad Hoc Reviewer
+	- Organization Studies, 2026
 	- Strategic Management Society Annual Conference, 2024-Present
 	- Data for Policy, "Decoding the Future: Trustworthy Governance with AI?", London, 2024
 	- Academy of Management Annual Meeting, 2021 – Present

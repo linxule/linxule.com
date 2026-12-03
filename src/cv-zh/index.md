@@ -236,6 +236,7 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 # 审稿服务
 
 - 特约审稿人
+	- 《组织研究》_Organization Studies_，2026
 	- 战略管理学会年会 (SMS Annual Conference)，2024至今
 	- Data for Policy，“解码未来：人工智能的可信治理？” (Decoding the Future: Trustworthy Governance with AI?)，伦敦，2024
 	- 管理学会年会 (AOM Annual Meeting)，2021至今
