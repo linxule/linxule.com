@@ -174,13 +174,8 @@ seoH1: "Xule Lin — organization scholar, AI researcher, and open-source builde
         padding-bottom: 8vh;
     }
     
-    .closing-left {
-        font-size: var(--size-quiet);
-        color: var(--ink-light);
-        line-height: 2;
-    }
-    
     .closing-links {
+        grid-column: 2;
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
@@ -247,6 +242,10 @@ seoH1: "Xule Lin — organization scholar, AI researcher, and open-source builde
             display: inline-block;
             margin-right: 0.5rem;
             vertical-align: baseline;
+        }
+
+        .closing-links {
+            grid-column: auto;
         }
     }
 </style>
@@ -320,10 +319,6 @@ seoH1: "Xule Lin — organization scholar, AI researcher, and open-source builde
 
 <!-- Spread Three: Closing -->
 <section class="spread spread-three">
-    <div class="closing-left">
-        This surface is one rendering.<br>
-        The source remains.
-    </div>
     <div class="closing-links">
         <a href="/llms.txt">for AI readers: llms.txt</a>
         <span class="cv-group"><a href="/cv">cv</a> / <a href="/cv-zh" lang="zh">简历</a></span>
