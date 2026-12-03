@@ -186,8 +186,9 @@ describe("text-surface repairs", () => {
     const index = nunjucks.compile(matter(read("src/papers/index.njk")).content, env)
       .render({ collections: { papers } });
     for (const paper of papers) {
-      expect(index).toContain(`<a class="paper-entry-link" href="${paper.url.replace(/\/$/, "")}">${paper.data.paperTitle ?? paper.data.title}</a>`);
-      expect(index).toContain(`<span class="ref">${paper.data.indexReference}</span>`);
+      expect(index).toContain(`<a class="entry-link" href="${paper.url.replace(/\/$/, "")}">`);
+      expect(index).toContain(`<span class="entry-title">${paper.data.paperTitle ?? paper.data.title}</span>`);
+      expect(index).toContain(`<span class="entry-ref">${paper.data.indexReference}</span>`);
     }
   });
 

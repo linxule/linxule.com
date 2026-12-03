@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if seoTitle %}{{ seoTitle }} · {{ site.title }}{% elif title %}{{ title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+    <title>{% if fullTitle %}{{ fullTitle }}{% elif seoTitle %}{{ seoTitle }} · {{ site.title }}{% elif title %}{{ title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 
     {# Meta Description - seoDescription override, then per-page description, then portrait/artifact fallbacks #}
     {%- set metaDescription = seoDescription or description -%}
@@ -64,7 +64,7 @@
     } | socialCard(content) -%}
     {%- set ogImg = og.src -%}
     {%- set ogUrl = ogImg if ogImg.startsWith('https://') or ogImg.startsWith('http://') else site.url ~ ogImg -%}
-    <meta property="og:title" content="{% if seoTitle %}{{ seoTitle }} · {% elif title %}{{ title }} · {% endif %}{{ site.title }}">
+    <meta property="og:title" content="{% if fullTitle %}{{ fullTitle }}{% else %}{% if seoTitle %}{{ seoTitle }} · {% elif title %}{{ title }} · {% endif %}{{ site.title }}{% endif %}">
     <meta property="og:description" content="{{ metaDescription | default(site.description) | truncateWords(147) }}">
     <meta property="og:type" content="{% if layout == 'layouts/writing.njk' %}article{% else %}website{% endif %}">
     <meta property="og:url" content="{{ site.url }}{{ canonicalPath }}">
@@ -81,7 +81,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@linxule">
     <meta name="twitter:creator" content="@linxule">
-    <meta name="twitter:title" content="{% if seoTitle %}{{ seoTitle }} · {% elif title %}{{ title }} · {% endif %}{{ site.title }}">
+    <meta name="twitter:title" content="{% if fullTitle %}{{ fullTitle }}{% else %}{% if seoTitle %}{{ seoTitle }} · {% elif title %}{{ title }} · {% endif %}{{ site.title }}{% endif %}">
     <meta name="twitter:description" content="{{ metaDescription | default(site.description) | truncateWords(147) }}">
     <meta name="twitter:image" content="{{ ogUrl }}">
     <meta name="twitter:image:alt" content="{{ og.alt }}">

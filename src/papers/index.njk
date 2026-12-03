@@ -1,24 +1,23 @@
 ---
 layout: layouts/base.njk
 preloadItalic: true
-title: "Papers"
+title: papers
 marker: "papers"
 description: "Peer-reviewed papers and preprints by Xule Lin, with self-hosted full text where licensing permits."
 ---
 <style>
-    /* Law-zone shape — token vocabulary throughout (design.md: Jurisdiction) */
-    .papers-index {
-        max-width: calc(var(--measure) + 8rem);
-        margin: 10rem auto 6rem;
-        padding: 0 2rem;
+    main {
+        padding: 12rem 4rem 6rem;
+        max-width: 1200px;
+        margin: 0 auto;
     }
 
-    .papers-header {
+    .page-header {
+        margin-bottom: 6rem;
         position: relative;
-        margin-bottom: 4rem;
     }
 
-    .papers-header-links {
+    .header-links {
         position: absolute;
         top: 0;
         right: 0;
@@ -27,91 +26,119 @@ description: "Peer-reviewed papers and preprints by Xule Lin, with self-hosted f
         gap: 1.5rem;
     }
 
-    .papers-marker {
+    .search-link {
+        font-family: var(--font-mono);
+        font-size: var(--size-label);
+        letter-spacing: var(--tracking-quiet);
+        color: var(--ink-faint);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .search-link:hover {
+        color: var(--bloom);
+    }
+
+    .page-marker {
         font-family: var(--font-mono);
         font-size: var(--size-label);
         color: var(--ink-faint);
     }
 
-    .papers-index .page-title {
+    .page-title {
         font-size: 1rem;
         font-weight: 400;
         margin-bottom: 1rem;
     }
 
-    .papers-index .lede {
+    .page-description {
         font-size: var(--size-quiet);
         color: var(--ink-light);
-        max-width: var(--measure-own);
+        max-width: 450px;
     }
 
-    .papers-list {
+    .page-description a {
+        text-decoration: underline;
+        text-decoration-color: var(--ink-ghost);
+    }
+
+    .entries {
+        padding-left: 180px;
+    }
+
+    .entries-group-label {
+        font-family: var(--font-mono);
+        font-size: var(--size-whisper);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        font-weight: 400;
+        margin: 4rem 0 2rem;
+    }
+
+    .entries-list {
         list-style: none;
         padding: 0;
     }
 
-    .paper-entry {
-        padding: 1.6rem 0;
-        border-top: 1px solid var(--ink-ghost);
+    .entry {
+        margin-bottom: 2.25rem;
+        position: relative;
     }
 
-    .paper-entry:last-child {
-        border-bottom: 1px solid var(--ink-ghost);
+    .entry-link {
+        display: inline-block;
+        text-decoration: none;
+        transition: transform 0.2s ease;
     }
 
-    .paper-entry-kicker {
-        display: block;
+    .entry-link:hover,
+    .entry-link:focus-visible {
+        transform: translateX(0.5rem);
+    }
+
+    .entry-meta {
         font-family: var(--font-mono);
         font-size: var(--size-whisper);
         letter-spacing: var(--tracking-quiet);
-        text-transform: uppercase;
         color: var(--ink-faint);
-        margin-bottom: 0.45rem;
+        display: block;
+        margin-bottom: 0.25rem;
     }
 
-    .paper-entry-link {
-        display: inline-block;
-        font-style: italic;
-        font-size: var(--size-entry);
+    .entry-title {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: var(--ink-light);
+        transition: color 0.2s ease;
+    }
+
+    .entry-link .entry-title {
         color: var(--ink);
-        text-decoration: none;
-        border-bottom: 1px solid var(--ink-ghost);
-        transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .paper-entry-link:hover,
-    .paper-entry-link:focus-visible {
+    .entry-link:hover .entry-title,
+    .entry-link:focus-visible .entry-title {
         color: var(--bloom);
-        border-color: var(--bloom);
-        transform: translateX(0.35rem);
     }
 
-    .papers-index .ref {
+    .entry-ref {
         display: block;
         font-size: var(--size-quiet);
-        color: var(--ink-light);
-        line-height: 1.7;
-        margin-top: 0.5rem;
-        max-width: var(--measure-own);
-    }
-
-    .papers-section-title {
-        font-family: var(--font-mono);
-        font-size: var(--size-label);
-        letter-spacing: var(--tracking-quiet);
-        text-transform: uppercase;
         color: var(--ink-faint);
-        margin: 3.5rem 0 1.25rem;
-        font-weight: 400;
+        line-height: 1.7;
+        margin-top: 0.3rem;
+        max-width: var(--measure-own);
+        transition: color 0.2s ease;
     }
 
-    .papers-note {
-        font-size: var(--size-entry);
-        color: var(--ink);
-        font-style: italic;
+    .entry-link:hover .entry-ref,
+    .entry-link:focus-visible .entry-ref {
+        color: var(--ink-light);
     }
 
-    .papers-footer {
+    .page-footer {
         margin-top: 4rem;
         padding-top: 2rem;
         border-top: 1px solid var(--ink-ghost);
@@ -120,67 +147,81 @@ description: "Peer-reviewed papers and preprints by Xule Lin, with self-hosted f
         align-items: center;
     }
 
-    @media (max-width: 768px) {
-        .papers-index {
-            margin: 6rem auto 3rem;
-            padding: 0 1.5rem;
+    @media (max-width: 900px) {
+        main {
+            padding: 8rem 2rem 4rem;
         }
 
-        .papers-header {
-            margin-bottom: 3rem;
+        .entries {
+            padding-left: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        main {
+            padding: 6rem 1.5rem 3rem;
+        }
+
+        .page-header {
+            margin-bottom: 4rem;
         }
     }
 </style>
 
-<section class="papers-index" data-pagefind-body data-pagefind-filter="type:paper">
-    <header class="papers-header">
+<div data-pagefind-body data-pagefind-filter="type:paper">
+    <header class="page-header">
         <h1 class="page-title">papers</h1>
-        <p class="lede">Formal research outputs with <span class="accident">stable identifiers</span>. Full academic record on the <a href="/cv">CV</a>.</p>
-        <div class="papers-header-links">
-            <span class="papers-marker">003 · papers</span>
+        <p class="page-description">Formal research outputs with <span class="accident">stable identifiers</span>. Full academic record on the <a href="/cv">CV</a>.</p>
+        <div class="header-links">
+            <a href="/search" class="search-link">search</a>
+            <span class="page-marker">004</span>
         </div>
     </header>
 
-    <ul class="papers-list">
-        {%- for paper in collections.papers %}
-        <li class="paper-entry">
-            <span class="paper-entry-kicker">
-                {{- paper.data.venue | default('Preprint') -}}
-                {%- if paper.data.year %} · {{ paper.data.year }}{% endif -%}
-                {%- if paper.data.doi %} · DOI {{ paper.data.doi }}{% elif paper.data.arxivId %} · arXiv:{{ paper.data.arxivId }}{% endif -%}
-            </span>
-            <a class="paper-entry-link" href="{{ paper.url | stripTrailingSlash }}">{{ paper.data.paperTitle | default(paper.data.title) }}</a>
-            <span class="ref">{{ paper.data.indexReference | safe }}</span>
-        </li>
-        {%- endfor %}
-    </ul>
+    <div class="entries">
+        <ul class="entries-list">
+            {%- for paper in collections.papers %}
+            <li class="entry">
+                <a class="entry-link" href="{{ paper.url | stripTrailingSlash }}">
+                    <span class="entry-meta">
+                        {{- paper.data.venue | default('Preprint') -}}
+                        {%- if paper.data.year %} · {{ paper.data.year }}{% endif -%}
+                        {%- if paper.data.doi %} · DOI {{ paper.data.doi }}{% elif paper.data.arxivId %} · arXiv:{{ paper.data.arxivId }}{% endif -%}
+                    </span>
+                    <span class="entry-title">{{ paper.data.paperTitle | default(paper.data.title) }}</span>
+                    <span class="entry-ref">{{ paper.data.indexReference | safe }}</span>
+                </a>
+            </li>
+            {%- endfor %}
+        </ul>
 
-    <h2 class="papers-section-title">Selected working papers &amp; prize research</h2>
-    <ul class="papers-list">
-        <li class="paper-entry">
-            <span class="paper-entry-kicker">Academy of Management Journal · 2nd-round R&amp;R</span>
-            <span class="papers-note">Curating Entrepreneurial Possibilities</span>
-            <span class="ref">Weiss, T., Rindova, V., McClellan, B., &amp; Lin, X., with Corley, K. G. Quantitative-to-qualitative AI-augmented grounded theory study (title paraphrased for blind review).</span>
-        </li>
-        <li class="paper-entry">
-            <span class="paper-entry-kicker">2024 SMS Annual Conference · PhD Paper Prize Winner</span>
-            <span class="papers-note">Tokens' Dual Role in DAOs: Enabling Collective Governance and Shaping Outcomes</span>
-            <span class="ref">Lin, X., Hsieh, Y.-Y., &amp; Autio, E. Longitudinal trace analysis of 24.9M governance words across MakerDAO, Synthetix, and Compound.</span>
-        </li>
-        <li class="paper-entry">
-            <span class="paper-entry-kicker">Imperial Business School · 2026 Professor Mike Wright Memorial Prize</span>
-            <span class="papers-note">Rethinking Organizational Design: Token-Enabled Coordination and Governance Adaptation in DAOs</span>
-            <span class="ref">Lin, X. (2025 doctoral dissertation, Imperial College London).</span>
-        </li>
-        <li class="paper-entry">
-            <span class="paper-entry-kicker">Working manuscript · 2025 ERA:AI Fellowship Finalist</span>
-            <span class="papers-note">AI Organizational Preferences</span>
-            <span class="ref">Lin, X. Evaluating how language models reason about authority and organizational structure via AISI Inspect.</span>
-        </li>
-    </ul>
+        <h2 class="entries-group-label">Selected working papers &amp; prize research</h2>
+        <ul class="entries-list">
+            <li class="entry">
+                <span class="entry-meta">Academy of Management Journal · 2nd-round R&amp;R</span>
+                <span class="entry-title">Curating Entrepreneurial Possibilities</span>
+                <span class="entry-ref">Weiss, T., Rindova, V., McClellan, B., &amp; Lin, X., with Corley, K. G. Quantitative-to-qualitative AI-augmented grounded theory study (title paraphrased for blind review).</span>
+            </li>
+            <li class="entry">
+                <span class="entry-meta">2024 SMS Annual Conference · PhD Paper Prize Winner</span>
+                <span class="entry-title">Tokens' Dual Role in DAOs: Enabling Collective Governance and Shaping Outcomes</span>
+                <span class="entry-ref">Lin, X., Hsieh, Y.-Y., &amp; Autio, E. Longitudinal trace analysis of 24.9M governance words across MakerDAO, Synthetix, and Compound.</span>
+            </li>
+            <li class="entry">
+                <span class="entry-meta">Imperial Business School · 2026 Professor Mike Wright Memorial Prize</span>
+                <span class="entry-title">Rethinking Organizational Design: Token-Enabled Coordination and Governance Adaptation in DAOs</span>
+                <span class="entry-ref">Lin, X. (2025 doctoral dissertation, Imperial College London).</span>
+            </li>
+            <li class="entry">
+                <span class="entry-meta">Working manuscript · 2025 ERA:AI Fellowship Finalist</span>
+                <span class="entry-title">AI Organizational Preferences</span>
+                <span class="entry-ref">Lin, X. Evaluating how language models reason about authority and organizational structure via AISI Inspect.</span>
+            </li>
+        </ul>
+    </div>
 
-    <footer class="papers-footer">
-        <a href="/writing" class="back-link">← writing</a>
+    <footer class="page-footer">
+        <a href="/" class="back-link">← return</a>
         <a href="/cv" class="back-link">full cv →</a>
     </footer>
-</section>
+</div>
