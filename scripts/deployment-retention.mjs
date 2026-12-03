@@ -11,7 +11,6 @@ import { pathToFileURL } from "node:url";
 export const TEAM = "team_TT999ORKqVDviH2vw2yzYh8o";
 export const PROJECTS = {
   "linxule-com": { id: "prj_KYGjrsiyQVCOEiLMdIkaWAKc9aiK", domains: ["linxule.com", "www.linxule.com"] },
-  "research-memex": { id: "prj_LxgKlOBy2SiRfimxIBtYDIQgFF19", domains: ["research-memex.org", "www.research-memex.org"] },
 };
 export const PROJECT = PROJECTS["linxule-com"].id;
 
@@ -125,7 +124,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (values.help) {
       console.log([
         "bun run publish:retention --current dpl_NEW --rollback dpl_PREVIOUS [--apply]",
-        "bun run publish:retention --project research-memex --auto [--apply]",
         "Dry-run by default. For linxule-com publishes, pass the IDs recorded during publishing;",
         "--auto keeps current production plus the newest older successful release. See docs/publishing.md.",
       ].join("\n"));

@@ -95,16 +95,8 @@ test("auto mode keeps production and the newest older successful release", () =>
   expect(() => resolveKeepIds(data, {})).toThrow("nothing to prune");
 });
 
-test("research-memex is checked against its own project id and domains", () => {
-  const config = projectConfig("research-memex");
-  const data = fixture();
-  data.project.id = config.id;
-  for (const d of data.deployments) d.projectId = config.id;
-  expect(() => planRetention(data, "dpl_new", "dpl_previous", config)).toThrow("research-memex.org does not point");
-  data.aliases = config.domains.map(alias => ({ alias, deploymentId: "dpl_new" }));
-  expect(planRetention(data, "dpl_new", "dpl_previous", config)).toEqual({ preserve: ["dpl_new", "dpl_previous"], remove: ["dpl_old"] });
-  expect(() => planRetention(fixture(), "dpl_new", "dpl_previous", config)).toThrow("Wrong project");
-  expect(() => projectConfig("something-else")).toThrow("Unknown project");
+test("the retired Research Memex project cannot be targeted", () => {
+  expect(() => projectConfig("research-memex")).toThrow("Unknown project");
 });
 
 test("auto apply through the API prunes exactly the older release", () => {

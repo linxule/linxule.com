@@ -80,24 +80,8 @@ Confirm `https://linxule.com/.build-manifest.json` reports the expected rolled-b
 
 *(The post-cutover Vercel `linxule-com` fallback project `prj_KYGjrsiyQVCOEiLMdIkaWAKc9aiK` was retired on 2026-12-03 after a clean soak window on Cloudflare Workers.)*
 
-## Vercel deployment retention (`research-memex`)
+## Historical Vercel retention
 
-`scripts/deployment-retention.mjs` (covered by `bun run retention:test`) enforces a **two-READY-production** retention policy — current production plus one known-good rollback — for projects hosted on Vercel (`linxules-projects`). `research-memex` remains on Vercel and continues using this helper:
-
-```bash
-# Dry-run plan for research-memex
-bun run retention:memex
-
-# Apply bounded cleanup for research-memex
-bun scripts/deployment-retention.mjs --project research-memex --auto --apply
-```
-
-The helper uses the installed authenticated `vercel api` CLI, never runs inside `build`, `verify`, or CI, deletes only older unaliased READY production deployments, and stops without retrying if production or aliases changed, a build is in flight, or an extra READY preview requires review.
-
-A weekly launchd job on the primary Mac (`com.xulelin.vercel-retention`, Mondays 09:30, wrapper `scripts/vercel-retention.sh` installed at `~/.local/bin/vercel-retention.sh`, log `~/.local/log/vercel-retention.log`) is already scoped to run **only** `research-memex` (`bun scripts/deployment-retention.mjs --project research-memex --auto --apply`).
-
-**Vercel storage metering note (for `research-memex` and remaining Vercel projects):** Vercel Deployment Storage counts build output for retained deployments *plus* deployments in the 30-day recovery hold ("Recently Deleted Deployments"), so pruning keeps rollback lists legible rather than lowering the meter inside the current 30-day period. Vercel's own expiration on team projects is set to 1 day (with a non-writable 10-deployment floor on Hobby and aliased-deployment protection). Research Memex's `vercel.json` suppresses Git-triggered deploys on `mcp-worker`, `dependabot/**`, and `codex/**`.
-
-Before falling back to `vercel deploy --prod` during a delayed Git deployment on `research-memex`, check `https://www.vercel-status.com/api/v2/status.json` (indicator `none`), wait at least 30 minutes, and confirm no deployment already carries the commit SHA.
+The Research Memex Vercel project and its weekly Mac retention job were retired on December 3, 2026 after the Cloudflare migration. The installed and tracked Memex wrappers were removed. The shared deployment retention utility and its tests remain available through `publish:retention` and `retention:test`.
 
 References: [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/), [Wrangler Rollbacks](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/), [Vercel Deployment Storage](https://vercel.com/docs/deployment-storage).
