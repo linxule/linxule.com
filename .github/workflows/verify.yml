@@ -41,6 +41,9 @@ jobs:
             node_modules/.cache/eleventy-img-fetch
           key: ${{ steps.images.outputs.cache-primary-key }}
       - run: bun run verify
+      - run: bun run deploy:preview --dry-run
+      - run: bun run deploy:prod --dry-run
+      - run: bun run deploy:mcp --dry-run
       - run: bun run test:making
       - run: bun run test:runtime
       - run: bun run test:ui

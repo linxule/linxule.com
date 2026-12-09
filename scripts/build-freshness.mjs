@@ -37,7 +37,8 @@ const FILES = [
   "scripts/gen-og-cards.mjs",
   "scripts/gen-paper.mjs",
   "worker.ts",
-  "wrangler.jsonc",
+  "cloudflare.config.ts",
+  "wrangler.config.ts",
 ];
 const EXCLUDED_PREFIXES = [".wrangler/", "src/tsm/", "mcp/.wrangler/"];
 const BINARY_EXTENSIONS = new Set([

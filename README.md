@@ -68,7 +68,8 @@ eleventy/
 └── rendering-fidelity.js  # Feed and rendering helpers
 
 worker.ts                  # Cloudflare Worker (redirects, trailing-slash, Accept: text/markdown + x-markdown-tokens, 206 media ranges, security & discovery headers)
-wrangler.jsonc             # Cloudflare Workers + Static Assets config (prod & preview, observability, source maps)
+cloudflare.config.ts       # Site, preview and MCP Worker identities, routing and bindings
+wrangler.config.ts         # Bundling: Eleventy assets for site modes, source maps for all Workers
 src/_headers               # Direct Static Assets Cache-Control, CORS, and security headers (copied to _site/_headers)
 mcp/                       # Stateless read-only linxule-mcp Cloudflare Worker (env.SITE Service Binding + observability)
 agent-skills/              # Public Agent Skills artifacts
@@ -189,7 +190,7 @@ DNS-AID uses `_index._agents.linxule.com` as the single apex discovery pointer (
 bun run build                                    # Build to _site/ + run full verify suite
 bun run deploy:preview                           # Optional preview → linxule-com-preview.linxule.workers.dev
 bun run verify:live                              # Run scripts/verify-cloudflare-migration.sh against preview
-bun run deploy:prod                              # Deploy production Worker + Static Assets (wrangler deploy --env "")
+bun run deploy:prod                              # Deploy production Worker + Static Assets (cf deploy)
 BASE_URL=https://linxule.com bun run verify:live # Verify live production contracts
 ```
 
@@ -199,9 +200,9 @@ BASE_URL=https://linxule.com bun run verify:live # Verify live production contra
   `INDEXNOW_KEY="$(tail -n 1 src/indexnow-key.njk)" INDEXNOW_FORCE=1 bun run publish:indexnow`.
   The key is the public verification token rendered by `src/indexnow-key.njk`,
   not a secret.
-- **Cloudflare Workers + Static Assets**: Production runs directly on Cloudflare Workers + Static Assets (`wrangler.jsonc`, `worker.ts`, `eleventy/redirects.mjs`, `src/_headers`, with `upload_source_maps: true`, `206 Partial Content` byte-range streaming for `/assets/artifacts/*` media, `x-markdown-tokens`, `HSTS` + `nosniff` security headers parity, and a single manual Cloudflare Web Analytics beacon in `src/_includes/layouts/base.njk` with RUM `auto_install: false`, `lite: false`), while `mcp/` deploys separately as the `linxule-mcp` Cloudflare Worker (bound via `env.SITE` → `linxule-com`) only when Worker code changes. Git auto-deployment is not used — `git push origin main` deploys nothing, the Verify workflow is on-demand (`gh workflow run verify.yml`) and runs on pull requests, and production is built and deployed from a detached worktree (`.deploy-worktree`).
+- **Cloudflare Workers + Static Assets**: Production runs directly on Cloudflare Workers + Static Assets (`cloudflare.config.ts`, `worker.ts`, `eleventy/redirects.mjs`, `src/_headers`, with `uploadSourceMaps: true`, `206 Partial Content` byte-range streaming for `/assets/artifacts/*` media, `x-markdown-tokens`, `HSTS` + `nosniff` security headers parity, and a single manual Cloudflare Web Analytics beacon in `src/_includes/layouts/base.njk` with RUM `auto_install: false`, `lite: false`), while `mcp/` deploys separately as the `linxule-mcp` Cloudflare Worker (bound via `env.SITE` → `linxule-com`) when MCP code or its deployment configuration changes. Git auto-deployment is not used — `git push origin main` deploys nothing, the Verify workflow is on-demand (`gh workflow run verify.yml`) and runs on pull requests, and production is built and deployed from a detached worktree (`.deploy-worktree`).
   Follow [Publishing and rollback](./docs/publishing.md) for the detached-worktree
-  checklist, live verification, and instant `wrangler rollback --env ""`
+  checklist, live verification, and instant Worker version rollback
   (`scripts/vercel-retention.sh` is scoped exclusively to `research-memex`;
   the legacy Vercel `linxule-com` fallback project was retired on 2026-12-03).
 

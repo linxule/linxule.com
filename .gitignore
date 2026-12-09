@@ -20,7 +20,7 @@ LOCAL_MANUAL.md
 # Vercel local config
 .vercel/
 .wrangler/
-mcp/.wrangler/
+.cloudflare/
 
 # Secrets and credentials
 .env*

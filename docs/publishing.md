@@ -1,8 +1,8 @@
 # Publishing and rollback
 
-`linxule.com` runs directly on **Cloudflare Workers + Static Assets** (`wrangler.jsonc`, `worker.ts`, `eleventy/redirects.mjs`, `src/_headers`, with `upload_source_maps: true` and a single manual Cloudflare Web Analytics beacon in `src/_includes/layouts/base.njk` — token `96154bbaeaf34818a4a431b20138b9cc`, RUM `auto_install: false`, `lite: false` for EU + global coverage with zero double-injection). The Eleventy build in `_site/` is served directly from Cloudflare's edge on custom domains `linxule.com` and `www.linxule.com` (no Vercel origin hop).
+`linxule.com` runs directly on **Cloudflare Workers + Static Assets** (`cloudflare.config.ts`, `worker.ts`, `eleventy/redirects.mjs`, `src/_headers`, with `uploadSourceMaps: true` and a single manual Cloudflare Web Analytics beacon in `src/_includes/layouts/base.njk` — token `96154bbaeaf34818a4a431b20138b9cc`, RUM `auto_install: false`, `lite: false` for EU + global coverage with zero double-injection). The Eleventy build in `_site/` is served directly from Cloudflare's edge on custom domains `linxule.com` and `www.linxule.com` (no Vercel origin hop).
 
-Git auto-deploy is not used: `git push` deploys nothing. Every production release is built and verified locally from a detached worktree (`.deploy-worktree`) at the exact committed SHA, then deployed with Wrangler. Cloudflare stores immutable Worker + Static Assets versions for instant rollback (`bunx wrangler rollback --env ""`), and git history remains the source archive.
+Git auto-deploy is not used: `git push` deploys nothing. Every production release is built and verified locally from a detached worktree (`.deploy-worktree`) at the exact committed SHA, then deployed with the Cloudflare CLI (Wrangler bundles the Worker and reads the prebuilt Eleventy assets via `wrangler.config.ts`). Cloudflare stores immutable Worker + Static Assets versions for instant rollback, and git history remains the source archive.
 
 ## Publish sequence
 
@@ -17,14 +17,14 @@ Git auto-deploy is not used: `git push` deploys nothing. Every production releas
 
    If the first command lists files, restore them before building: cache images from the main checkout's `.cache.nosync`, dependencies with `~/.local/bin/nosync-deps --apply`. A build showing 0% CPU for a minute is stuck on such a file, not slow (it cost 25 minutes on 2026-11-12; see `docs/releases/design-2026-11-12.md`).
 
-   `bun run build` runs `build:site` followed by `verify` (build freshness, OG cards, rendering fidelity including `worker.ts` / `wrangler.jsonc` / `_site/_headers` parity, design tokens, self-hosted fonts, built JSON & agent-discovery surfaces, sitemap redirect collision checks against `eleventy/redirects.mjs`, image pipeline, `scripts/worker.test.mjs`, and `mcp/worker.test.mjs`).
+   `bun run build` runs `build:site` followed by `verify` (build freshness, OG cards, rendering fidelity including `worker.ts` / `cloudflare.config.ts` / `_site/_headers` parity, design tokens, self-hosted fonts, built JSON & agent-discovery surfaces, sitemap redirect collision checks against `eleventy/redirects.mjs`, image pipeline, `scripts/worker.test.mjs`, and `mcp/worker.test.mjs`).
 
    Inspect `_site/` payload hygiene before deploying. After dropping PNG variants (Sept 2026), unreferenced writing originals, and retired responsive orphans (Nov 2026; use `bun run cache:prune` to prune stale cache artifacts locally), measure each release rather than treating a historical figure as a permanent budget. Generated optimized images must have zero space-named merge duplicates (iCloud conflict copies; `_site`, `.cache`, and `node_modules/.cache` are symlinks to `*.nosync` directories so iCloud never writes them — check with `ls -la` if any real directory appears) and no PNG variants except for sources with real transparency. Do not wipe the image cache unnecessarily: it avoids ~40-minute cold image builds. The paper tiles are generated per commit by `scripts/gen-paper.mjs` into `.cache/paper/`, seeded by the short SHA, and copied to `assets/paper/` (~190 KB total); they are not tracked in git and need no separate step.
 
 2. **Optional shadow preview on Cloudflare Workers.** Recommended before promoting routing, header, template, or asset-pipeline changes:
 
    ```bash
-   bun run deploy:preview   # freshness:check && wrangler deploy --env preview → https://linxule-com-preview.linxule.workers.dev
+   bun run deploy:preview   # freshness:check && cf deploy --mode preview → https://linxule-com-preview.linxule.workers.dev
    bun run verify:live      # defaults to BASE_URL=https://linxule-com-preview.linxule.workers.dev
    ```
 
@@ -33,11 +33,11 @@ Git auto-deploy is not used: `git push` deploys nothing. Every production releas
 3. **Deploy to production and verify live.**
 
    ```bash
-   bun run deploy:prod      # freshness:check && wrangler deploy --env ""
+   bun run deploy:prod      # freshness:check && cf deploy
    BASE_URL=https://linxule.com bun run verify:live
    ```
 
-   Record the committed SHA and Wrangler Version ID from the deploy output. Compare live `https://linxule.com/.build-manifest.json` against the built `_site/.build-manifest.json`, including `head` and `fingerprint`, so a cached old page cannot count as a verified release:
+   Record the committed SHA and Worker Version ID from the deploy output. Compare live `https://linxule.com/.build-manifest.json` against the built `_site/.build-manifest.json`, including `head` and `fingerprint`, so a cached old page cannot count as a verified release:
 
    ```bash
    curl -s https://linxule.com/.build-manifest.json
@@ -48,11 +48,13 @@ Git auto-deploy is not used: `git push` deploys nothing. Every production releas
 
    When the release adds or changes font files (`src/assets/fonts/`, each named by its hash — including upright `Noto Serif SC` via `bun run fonts:noto` and italic `LXGW WenKai` via `bun run fonts:kai`): fetch each new file once with a cache-busting query (`…woff2?cb=<n>`) and require `200` before requesting its bare URL, because `src/_headers` sets a one-year immutable cache on `/assets/*` and a 404 on a new path would be cached for a year. Then open one essay, `/cv-zh`, and one portrait in a browser with an empty cache and check that text, titles, margin notes, upright Chinese, and italic Chinese render in the site's self-hosted faces rather than Georgia or a system serif. The stylesheet link carries the release SHA (`main.css?v=<sha>`), so a new release never pairs new pages with an old stylesheet; no cache purge is needed for that.
 
-   **MCP Worker (`linxule-mcp`):** Ordinary content, essay, and template publishes do **not** require redeploying the `linxule-mcp` Cloudflare Worker (`https://linxule.com/mcp`), because it reads `/site-index.json`, `/.build-manifest.json`, and `.md` twins from `linxule-com` with a 5-minute TTL — using a zero-latency Cloudflare Service Binding (`env.SITE` → `linxule-com` in `mcp/wrangler.jsonc`, with `fetch` fallback locally) and Workers `observability` + `traces` + `upload_source_maps`. Only when `mcp/` (`mcp/metadata.mjs`, `mcp/worker.mjs`, or `mcp/wrangler.jsonc`) changes, deploy `linxule-mcp` *after* `linxule-com` production is live and verified:
+   **MCP Worker (`linxule-mcp`):** Ordinary content, essay, and template publishes do **not** require redeploying the `linxule-mcp` Cloudflare Worker (`https://linxule.com/mcp`), because it reads `/site-index.json`, `/.build-manifest.json`, and `.md` twins from `linxule-com` with a 5-minute TTL — using a zero-latency Cloudflare Service Binding (`env.SITE` → `linxule-com` in `mcp/config.ts`, with `fetch` fallback locally) and Workers `observability` + `traces` + `upload_source_maps`. When the MCP code or its deployment configuration changes, deploy `linxule-mcp` *after* `linxule-com` production is live and verified:
 
    ```bash
-   bunx wrangler deploy --config mcp/wrangler.jsonc --env ""
+   bun run deploy:mcp       # cf deploy --mode mcp
    ```
+
+   For local MCP development, use `bun run cf dev --mode mcp-local --port 8788` from the repository root. This mode has no production routes or service binding.
 
    **IndexNow submission:** Run manually only after production passes live verification (`scripts/indexnow-submit.sh` stays fail-closed unless `INDEXNOW_FORCE=1` or an allowlisted production CI variable is set):
 
@@ -60,7 +62,7 @@ Git auto-deploy is not used: `git push` deploys nothing. Every production releas
    INDEXNOW_KEY="$(tail -n 1 src/indexnow-key.njk)" INDEXNOW_FORCE=1 bun run publish:indexnow
    ```
 
-4. **Close the publish record.** Record the committed SHA, Wrangler Version ID, measured `_site/` size, `verify:live` result, `/.build-manifest.json` check, and IndexNow outcome.
+4. **Close the publish record.** Record the committed SHA, Worker Version ID, measured `_site/` size, `verify:live` result, `/.build-manifest.json` check, and IndexNow outcome.
 
    For post-release and monthly live-surface verification across both `linxule.com` and `research-memex.org` (origin Markdown negotiation, `/.well-known/*`, `isitagentready.com` via `bun run seo:agentready` in Research Memex, Cloudflare zone hardening checks, IndexNow, and Google Search Console via `scripts/gsc/query.py --site ...`), follow `~/Documents/GitHub/research-memex/handbook/procedures/release-and-surface-audit.md`.
 
@@ -71,8 +73,8 @@ Git auto-deploy is not used: `git push` deploys nothing. Every production releas
 Cloudflare Workers + Static Assets versions bundle the Worker code and its static asset manifest atomically. If live verification fails or a regression appears after deploy, inspect recent versions and roll back immediately:
 
 ```bash
-bunx wrangler deployments list --env ""
-bunx wrangler rollback --env ""
+bun run cf workers deployments list --worker linxule-com
+bun run cf workers deployments create --worker linxule-com --strategy percentage --versions '[{"version_id":"<previous-version-id>","percentage":100}]'
 BASE_URL=https://linxule.com bun run verify:live
 ```
 

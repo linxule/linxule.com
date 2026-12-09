@@ -24,7 +24,7 @@ A "book in the algorithmic age": paper and ink, marginalia, a spine, bloom on ho
 
 Eleventy 3 + Nunjucks + Pagefind, vanilla CSS and JS, ESM throughout. Inline `<style>` per page is intentional; global styles are in `src/assets/css/main.css`.
 
-Public hosting, MCP & agent discovery: `linxule.com` and `www.linxule.com` run directly on Cloudflare Workers + Static Assets (`wrangler.jsonc`, `worker.ts`, `eleventy/redirects.mjs`, `src/_headers`). `mcp/` holds the `linxule-mcp` stateless Streamable HTTP Cloudflare Worker serving `https://linxule.com/mcp` and `/mcp/server-card` (`mcp/metadata.mjs`, `mcp/worker.mjs`, `mcp/worker.test.mjs`, `mcp/wrangler.jsonc`, bound to `linxule-com` via `env.SITE`). Eleventy imports `mcp/metadata.mjs` via `src/_data/mcpServerCard.js` so the static discovery templates (`src/mcp-server-card.json.njk`, `src/ai-catalog.json.njk`, `src/api-catalog.njk`) stay in sync with the Worker.
+Public hosting, MCP & agent discovery: `linxule.com` and `www.linxule.com` run directly on Cloudflare Workers + Static Assets (`cloudflare.config.ts`, `worker.ts`, `eleventy/redirects.mjs`, `src/_headers`). `mcp/` holds the `linxule-mcp` stateless Streamable HTTP Cloudflare Worker serving `https://linxule.com/mcp` and `/mcp/server-card` (`mcp/metadata.mjs`, `mcp/worker.mjs`, `mcp/worker.test.mjs`, `mcp/config.ts`, bound to `linxule-com` via `env.SITE`). Eleventy imports `mcp/metadata.mjs` via `src/_data/mcpServerCard.js` so the static discovery templates (`src/mcp-server-card.json.njk`, `src/ai-catalog.json.njk`, `src/api-catalog.njk`) stay in sync with the Worker.
 
 ## Know before you touch anything
 

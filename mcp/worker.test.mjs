@@ -1,5 +1,7 @@
+import mcpConfig from "../cloudflare.config.ts";
+import buildConfig from "../wrangler.config.ts";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "bun:test";
@@ -1561,15 +1563,16 @@ describe("linxule-mcp Streamable HTTP JSON-RPC 2.0 protocol & retrieval", () => 
     expect(bindingCalledForCustom).toBe(false);
     expect(customExternalUrls).toContain(`${customOrigin}/cv.md`);
 
-    // 4. mcp/wrangler.jsonc declares SITE service binding, observability, source maps, and empty local services
-    const mcpWranglerRaw = readFileSync(new URL("./wrangler.jsonc", import.meta.url), "utf8")
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/^\s*\/\/.*$/gm, "");
-    const mcpWrangler = JSON.parse(mcpWranglerRaw);
-    expect(mcpWrangler.compatibility_date).toBe("2026-11-22");
-    expect(mcpWrangler.upload_source_maps).toBe(true);
-    expect(mcpWrangler.observability).toEqual({ enabled: true, traces: { enabled: true } });
-    expect(mcpWrangler.services).toEqual([{ binding: "SITE", service: "linxule-com" }]);
-    expect(mcpWrangler.env.local.services).toEqual([]);
+    const { worker: deployed } = mcpConfig({ mode: "mcp" });
+    const { worker: local } = mcpConfig({ mode: "mcp-local" });
+    expect(deployed.name).toBe("linxule-mcp");
+    expect(deployed.compatibilityDate).toBe("2026-11-22");
+    expect(buildConfig({ mode: "mcp" }).assetsDirectory).toBeUndefined();
+    expect(buildConfig({ mode: "mcp" }).uploadSourceMaps).toBe(true);
+    expect(deployed.observability).toEqual({ enabled: true, traces: { enabled: true } });
+    expect(deployed.env.SITE).toEqual({ type: "worker", worker: "linxule-com" });
+    expect(deployed.triggers.map(route => route.pattern)).toEqual(["linxule.com/mcp", "linxule.com/mcp/*"]);
+    expect(local.env.SITE).toBeUndefined();
+    expect(local.triggers).toEqual([]);
   });
 });

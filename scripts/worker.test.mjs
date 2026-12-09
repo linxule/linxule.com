@@ -1,3 +1,5 @@
+import siteConfig from "../cloudflare.config.ts";
+import buildConfig from "../wrangler.config.ts";
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { match } from 'path-to-regexp';
@@ -564,7 +566,7 @@ describe('worker.ts — discovery headers, Content-Type overrides, HEAD, and pre
   });
 });
 
-describe('shapes.mjs & wrangler.jsonc structural parity', () => {
+describe('shapes.mjs & cloudflare.config.ts structural parity', () => {
   it('covers every STATIC_TWINS route in MD_PATHS and MIDDLEWARE_MATCHERS', () => {
     const compiled = MIDDLEWARE_MATCHERS.map((pattern) =>
       match(pattern, { sensitive: true, end: true }),
@@ -580,18 +582,16 @@ describe('shapes.mjs & wrangler.jsonc structural parity', () => {
     }
   });
 
-  it('configures wrangler.jsonc with Worker-first routing covering all static twin routes', () => {
-    const raw = readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/^\s*\/\/.*$/gm, '');
-    const config = JSON.parse(raw);
-    expect(config.main).toBe('worker.ts');
-    expect(config.upload_source_maps).toBe(true);
-    expect(config.assets.directory).toBe('./_site');
-    expect(config.assets.binding).toBe('ASSETS');
-    expect(config.assets.html_handling).toBe('drop-trailing-slash');
-    expect(config.assets.not_found_handling).toBe('404-page');
-    expect(config.assets.run_worker_first).toEqual([
+  it('configures cloudflare.config.ts with Worker-first routing covering all static twin routes', () => {
+    const { worker: config } = siteConfig({ mode: 'production' });
+    const { worker: preview } = siteConfig({ mode: 'preview' });
+    expect(config.entrypoint).toBe('worker.ts');
+    expect(buildConfig({ mode: "production" }).uploadSourceMaps).toBe(true);
+    expect(buildConfig({ mode: "production" }).assetsDirectory).toBe('./_site');
+    expect(config.env.ASSETS).toEqual({ type: 'assets' });
+    expect(config.assets.htmlHandling).toBe('drop-trailing-slash');
+    expect(config.assets.notFoundHandling).toBe('404-page');
+    expect(config.assets.runWorkerFirst).toEqual([
       '/*',
       '!/assets/css/*',
       '!/assets/fonts/*',
@@ -604,8 +604,10 @@ describe('shapes.mjs & wrangler.jsonc structural parity', () => {
       '!/writing/attachments/*',
       '!/pagefind/*',
     ]);
-    expect(config.workers_dev).toBe(false);
-    expect(config.env.preview.workers_dev).toBe(true);
+    expect(config.workersDev).toBe(false);
+    expect(config.name).toBe('linxule-com');
+    expect(config.domains).toEqual(['linxule.com', 'www.linxule.com']);
+    expect(preview).toEqual({ ...config, name: 'linxule-com-preview', domains: [], workersDev: true });
   });
 });
 

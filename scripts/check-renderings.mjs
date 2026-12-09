@@ -9,8 +9,8 @@
  *   - `worker.ts` imports `MD_PATHS` from `./eleventy/shapes.mjs` and
  *     `prefersMarkdown` + `matchRedirect` from `./eleventy/redirects.mjs`, and
  *     keeps an explicit `pathname === '/'` -> `/index.md` rewrite branch
- *   - `wrangler.jsonc` configures `assets.directory` -> `_site`,
- *     `assets.binding === "ASSETS"`, and `assets.run_worker_first` includes
+ *   - `wrangler.config.ts` points the bundler at `_site`,
+ *     the runtime config binds it as `ASSETS`, and `assets.runWorkerFirst` includes
  *     `"/*"` covering every shape's representative URL without excluding it
  *   - `_site/_headers` exists on disk
  *   - every Pagefind-indexed shape carries `data-pagefind-body`
@@ -22,6 +22,8 @@
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import siteConfig from "../cloudflare.config.ts";
+import buildConfig from "../wrangler.config.ts";
 import {
   COLLECTION_TWINS,
   MD_PATHS,
@@ -82,14 +84,7 @@ function twinFor(relHtmlPath) {
   return cp === "" ? "index.md" : `${cp}.md`;
 }
 
-// ── worker.ts + wrangler.jsonc + _site/_headers parity ───────────────────
-function stripJsoncComments(raw) {
-  return raw.replace(
-    /"(?:\\.|[^"\\])*"|\/\/[^\r\n]*|\/\*[\s\S]*?\*\//g,
-    (token) => (token.startsWith('"') ? token : ""),
-  );
-}
-
+// ── worker.ts + cloudflare.config.ts + _site/_headers parity ───────────────────
 function globToRegExp(pattern) {
   const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
   return new RegExp(`^${escaped}$`);
@@ -123,61 +118,22 @@ if (!existsSync("worker.ts")) {
   }
 }
 
-const STATIC_ASSET_EXCLUSIONS = [
-  "!/assets/css/*",
-  "!/assets/fonts/*",
-  "!/assets/images/*",
-  "!/assets/js/*",
-  "!/assets/og-cards/*",
-  "!/assets/paper/*",
-  "!/assets/slides/*",
-  "!/assets/textures/*",
-  "!/writing/attachments/*",
-  "!/pagefind/*",
-];
-let positiveWorkerMatchers = [];
-let negativeWorkerMatchers = STATIC_ASSET_EXCLUSIONS.map((pattern) => ({
-  pattern,
-  re: globToRegExp(pattern.slice(1)),
-}));
-let hasRunWorkerFirst = false;
-
-if (!existsSync("wrangler.jsonc")) {
-  problems.push("[wrangler] wrangler.jsonc not found — fix: add Cloudflare Worker config at wrangler.jsonc");
-} else {
-  let wranglerConfig = null;
-  try {
-    wranglerConfig = JSON.parse(stripJsoncComments(readFileSync("wrangler.jsonc", "utf8")));
-  } catch (error) {
-    problems.push(`[wrangler] could not parse wrangler.jsonc: ${error.message}`);
-  }
-  if (wranglerConfig && typeof wranglerConfig === "object") {
-    const assets = wranglerConfig.assets ?? {};
-    if (typeof assets.directory !== "string" || path.resolve(assets.directory) !== path.resolve(SITE)) {
-      problems.push(`[wrangler] wrangler.jsonc assets.directory must resolve to ${SITE} (got ${JSON.stringify(assets.directory)}) — fix: wrangler.jsonc`);
-    }
-    if (assets.binding !== "ASSETS") {
-      problems.push(`[wrangler] wrangler.jsonc assets.binding must be "ASSETS" (got ${JSON.stringify(assets.binding)}) — fix: wrangler.jsonc`);
-    }
-    const runWorkerFirst = assets.run_worker_first;
-    if (!Array.isArray(runWorkerFirst) || !runWorkerFirst.includes("/*")) {
-      problems.push('[wrangler] wrangler.jsonc assets.run_worker_first must be an array including "/*" — fix: wrangler.jsonc');
-    } else {
-      hasRunWorkerFirst = true;
-      positiveWorkerMatchers = runWorkerFirst
-        .filter((p) => typeof p === "string" && !p.startsWith("!"))
-        .map((pattern) => ({ pattern, re: globToRegExp(pattern) }));
-      const negPatterns = new Set([
-        ...STATIC_ASSET_EXCLUSIONS,
-        ...runWorkerFirst.filter((p) => typeof p === "string" && p.startsWith("!")),
-      ]);
-      negativeWorkerMatchers = [...negPatterns].map((pattern) => ({
-        pattern,
-        re: globToRegExp(pattern.slice(1)),
-      }));
-    }
-  }
+const { worker } = siteConfig({ mode: "production" });
+if (path.resolve(buildConfig({ mode: "production" }).assetsDirectory) !== path.resolve(SITE)) {
+  problems.push(`[assets] wrangler.config.ts assetsDirectory must resolve to ${SITE}`);
 }
+if (worker.env.ASSETS?.type !== "assets") {
+  problems.push("[assets] cloudflare.config.ts must bind ASSETS to the Eleventy output");
+}
+const patterns = worker.assets.runWorkerFirst;
+if (!Array.isArray(patterns) || !patterns.includes("/*")) {
+  problems.push('[assets] runWorkerFirst must include "/*"');
+}
+const workerPatterns = Array.isArray(patterns) ? patterns : [];
+const positiveWorkerMatchers = workerPatterns.filter(p => !p.startsWith("!")).map(re => globToRegExp(re));
+const negativeWorkerMatchers = workerPatterns.filter(p => p.startsWith("!")).map(pattern => ({
+  pattern, re: globToRegExp(pattern.slice(1)),
+}));
 
 if (!existsSync(path.join(SITE, "_headers"))) {
   problems.push("[headers] _site/_headers not found — fix: eleventy.config.js passthrough copy for src/_headers");
@@ -215,17 +171,17 @@ for (const shape of SHAPES) {
     }
   }
 
-  // Content negotiation — BOTH MD_PATHS AND wrangler.jsonc assets.run_worker_first must cover representative URL
+  // Content negotiation — BOTH MD_PATHS AND cloudflare.config.ts assets.runWorkerFirst must cover representative URL
   const repUrl = shape.name === "root" ? "/" : "/" + contentPathOf(pages[0]);
   if (shape.name !== "root" && !MD_PATHS.test(repUrl)) {
     problems.push(`[${shape.name}] MD_PATHS does not match representative URL ${repUrl} (surface: Content negotiation) — fix: eleventy/shapes.mjs MD_PATHS`);
   }
-  if (hasRunWorkerFirst && !positiveWorkerMatchers.some(({ re }) => re.test(repUrl))) {
-    problems.push(`[${shape.name}] wrangler.jsonc assets.run_worker_first does not match representative URL ${repUrl} — fix: wrangler.jsonc`);
+  if (!positiveWorkerMatchers.some((re) => re.test(repUrl))) {
+    problems.push(`[${shape.name}] cloudflare.config.ts assets.runWorkerFirst does not match representative URL ${repUrl} — fix: cloudflare.config.ts`);
   }
   const excludedBy = negativeWorkerMatchers.find(({ re }) => re.test(repUrl));
   if (excludedBy) {
-    problems.push(`[${shape.name}] representative URL ${repUrl} is excluded by static asset bypass "${excludedBy.pattern}" — fix: wrangler.jsonc`);
+    problems.push(`[${shape.name}] representative URL ${repUrl} is excluded by static asset bypass "${excludedBy.pattern}" — fix: cloudflare.config.ts`);
   }
 
   // Pagefind — data-pagefind-body on the shape's layout or source template
@@ -327,5 +283,5 @@ if (problems.length) {
 }
 
 console.log(
-  `[renderings-lint] OK — ${SHAPES.length} shapes, ${pagesChecked} page(s) checked, ${alternatesChecked} alternate link(s) verified, ${mdTwinsChecked} markdown twin(s) clean, ${bookPages} book page(s) with addressable spreads, ${idPages} page(s) with unique ids, worker + wrangler.jsonc + _headers parity verified.`,
+  `[renderings-lint] OK — ${SHAPES.length} shapes, ${pagesChecked} page(s) checked, ${alternatesChecked} alternate link(s) verified, ${mdTwinsChecked} markdown twin(s) clean, ${bookPages} book page(s) with addressable spreads, ${idPages} page(s) with unique ids, worker + cloudflare.config.ts + _headers parity verified.`,
 );
