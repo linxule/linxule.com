@@ -168,8 +168,8 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 	- 设计了由四讲组成的课程结构，涵盖前沿模型与基准测试、智能体编排 (agentic orchestration)、AI采纳经济学、评估与判断
 	- 围绕学生的工学交替 (alternance) 构建了课程：一项企业实践作业，学生在实习岗位上开展观察，并在课堂上进行诠释
 - 技术技能：实用AI与数字工具 (Tech Skills: Practical AI and Digital Tools)，SKEMA商学院，2026
-	- 工作坊讲师；MSc Product Management & UX Design，巴黎
-	- 动手实践课程：构建面向产品管理的AI智能体，并在产品全生命周期中应用生成式AI (generative AI) 工具
+	- 工作坊设计者兼授课教师；MSc Product Management & UX Design，巴黎
+	- 设计并讲授了为期两天的工作坊，内容包括为产品管理构建AI智能体，以及在产品全生命周期中应用生成式AI (generative AI)
 - 系统性文献综述 (Systematic Reviews)，帝国理工商学院，2025
 	- 与Erkko Autio共同授课 (研究型硕士模块)
 	- 共同设计AI增强系统性文献综述课程；培训博士生进行战略性任务委派、输出验证和学术成果归属

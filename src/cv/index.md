@@ -167,8 +167,8 @@ I develop organizational theory for the *algorithmic age*, examining how organiz
 	- Designed a four-session arc covering frontier models and benchmarks, agentic orchestration, AI adoption economics, evaluation and judgment
 	- Built around students' work-study (alternance) placements: a company-based assignment in which students observe on placement and interpret in class
 - Tech Skills: Practical AI and Digital Tools, SKEMA Business School, 2026
-	- Workshop instructor; MSc Product Management & UX Design, Paris
-	- Hands-on sessions on building AI agents for product management and applying generative AI tools across the product lifecycle
+	- Workshop designer and instructor; MSc Product Management & UX Design, Paris
+	- Designed and taught a two-day workshop on building AI agents for product management and applying generative AI across the product lifecycle
 - Systematic Reviews, Imperial Business School, 2025
 	- Co-instructor with Erkko Autio (MRes Module)
 	- Co-designed curriculum on AI-augmented systematic reviews; train doctoral students in strategic delegation, output validation, and intellectual ownership
