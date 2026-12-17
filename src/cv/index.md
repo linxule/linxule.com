@@ -87,7 +87,7 @@ Questions from my individual and collaborative work.
 - **Conceptions of organizing.** When language models propose how to organize work, what do they take for granted?
 - **Organizing AI systems.** How are work and authority divided among AI agents?
 - **Judgment in qualitative research.** How does working with AI change what researchers notice in their data and what leads them to reconsider an interpretation?
-- **The Polanyi Inversion.** What happens when organizations can tell more than they know?
+- **The Polanyi Inversion.** What happens when organizations can articulate more than they tacitly know?
 
 # Public Scholarship
 
