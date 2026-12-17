@@ -132,7 +132,7 @@ Questions from my individual and collaborative work.
 	- London Text Analysis Conference, Goldsmiths, University of London, 10 September 2026 ([Slides](https://linxule.com/talks/agentic-ai-and-qualitative-research))
 	- 90-minute workshop: the automation frontier, five arrangements for working with agents, a live multi-model moment, and a public wiki edited by agents read as organizing
 - <br/>_"Generative AI in Research: State of the Art"_
-	- Panelist, [London Text Analysis Conference](https://sites.google.com/view/ltac2026/home), Goldsmiths, University of London, 9 September 2026
+	- Pre-conference panelist, [London Text Analysis Conference](https://sites.google.com/view/ltac2026/home), Goldsmiths, University of London, 9 September 2026
 - <br/>_"Thinking Through AI: Literature Review as Scholarly Practice"_
 	- [New Scholars](https://www.youtube.com/@NewScholars) [Generative AI Series](https://www.youtube.com/playlist?list=PLbJ0geV0NuEjz4-eIr5EImLRafrGoltK0), Online, 2026 ([Video](https://linxule.com/talks/thinking-through-ai-01))
 	- Introduced thinking through, engagement design, and the inward lens as orienting principles for literature review with AI; live demonstrations across three AI configurations and a hands-on session
