@@ -45,7 +45,8 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 
 # 研究资助与资源支持
 
-- [Anthropic Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education): Student Builder Program，2025
+- Google Cloud 教学用云服务额度，SKEMA商学院人工智能商业应用 (AI for Business) 课程，2026
+- <br/>[Anthropic Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education): Student Builder Program，2025
 - <br/>[Cohere for AI Research Grant Program](https://cohere.com/blog/c4ai-research-grants?ref=cohere-ai.ghost.io): API额度，2024
 - <br/>[OpenAI Researcher Access Program](https://openai.com/form/researcher-access-program): API额度，2024
 - <br/>[Google Cloud Research Credits Program](https://cloud.google.com/edu/researchers): 资助编号GCP19980904，2023
@@ -55,6 +56,7 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 
 - Lin, X., & Corley, K. G. (2026). _Interpretive Orchestration: An Essay Exploring the Epistemic Intersection of Human Intuition and Machine Intelligence_. 《战略组织》_Strategic Organization_. https://doi.org/10.1177/14761270261448645 [在线优先发表] [[论文页面]](/papers/interpretive-orchestration) | [[SSRN]](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6629679) | [[GitHub]](https://github.com/linxule/interpretive-orchestration-paper)
 	- 受邀理论贡献，提出“诠释性编排” (interpretive orchestration) 框架，将定性研究者重新定位为人机协作的编排者，应对两大认识论挑战：将隐性知识转化为AI可处理的形式 (翻译挑战)，以及对“1.5阶数据” (1.5 order data)——通过计算得出但需人类诠释才具理论意义的模式——行使学术判断 (判断挑战)。提出三种战略模型 (苏格拉底式、欧几里得式、维特鲁威式) 以维护认识论责任。
+- <br/>Baldwin, C. Y., & Lin, X. (2025). _The Structure of Technological Paradigms: Factories, Job Shops, and Platforms_. [Open and User Innovation Conference 2025 会议论文集](https://cdnc.heyzine.com/files/uploaded/v3/d4e17e004537faf66c7954d4eb565c1ffb306b2f.pdf#page=17)，第16–17页 [会议摘要]
 
 # 审稿中论文
 
@@ -103,7 +105,8 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
   - [Kimi K3](/making/creator/kimi-k3) 在Kimi Code中创作了生成式视听作品[《三生万物》](/making/artifacts/artifact-2026-07-27-three-begets-ten-thousand-things)；参与创作的模型均有独立的创作者页面
 - <br/>短篇随笔系列：聚焦AI增强研究与组织未来 ([写作](/writing) | [GitHub](https://github.com/linxule/loom)，CC BY 4.0许可)
   - 53篇英文随笔，其中40篇亦有中文版，分属九个系列：[LOOM (Locus of Observed Meanings)](/writing/series/loom)、[SEAM](/writing/series/seam)、[Research with AI](/writing/series/research-with-ai)、[AI Whispers](/writing/series/ai-whispers)、[Thinking](/writing/series/thinking)、[Singles](/writing/series/singles)、[Epistemic Voids](/writing/series/epistemic-voids)、[Organizational Futures](/writing/series/organizational-futures) 与 [Archive](/writing/series/archive)
-  - 与柯文凯 (Kevin Corley，帝国理工学院) 及AI协作者合作撰写；为诠释编排 (Interpretive Orchestration) 框架的方法论配套读物
+  - LOOM系列与柯文凯 (Kevin Corley，帝国理工学院) 及AI协作者合作撰写，是诠释编排 (Interpretive Orchestration) 框架的方法论配套读物
+  - [SEAM #1: The Seventy Percent](/writing/seam-01-the-seventy-percent)，与Carliss Y. Baldwin、Claude Opus 4.6和Claude Opus 4.7合著，_Thread Counts_，2026
   - 精选随笔：[Dialogue as Method](/writing/loom-iv-dialogue-as-method)、[The Third Space](/writing/loom-v-the-third-space)、[Post-AGI Organizations: AIs' Blind Spot and Ours](/writing/post-agi-organizations)
 - Legenvre, H., Autio, E., & Lin, X. (2025). [The Future of AI Language Models (LMs): Three Scenarios That Could Reshape Business and Society](https://www.europeanbusinessreview.com/the-future-of-ai-language-models-lms-three-scenarios-that-could-reshape-business-and-society/). 《欧洲商业评论》_The European Business Review_.
 
@@ -124,9 +127,13 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 
 # 学术报告
 
-- _Agentic AI and Qualitative Research_
-	- 伦敦文本分析会议 (LTAC)，伦敦大学金史密斯学院，2026 ([幻灯片](https://linxule.com/talks/agentic-ai-and-qualitative-research))
-	- 90分钟工作坊：自动化边界、与agent协作的五种安排、一次多模型现场环节，以及把agent编辑的公开wiki读作organizing；另参与会前的领域现状讨论
+- _The researcher is not a constant: Coming to know in human–AI dialogue_
+	- 受邀参加“AI and social science research: practices across disciplines”圆桌讨论并发言，伦敦国王学院 (King’s College London)，2026年10月30日
+- <br/>_Agentic AI and Qualitative Research_
+	- 伦敦文本分析会议 (LTAC)，伦敦大学金史密斯学院，2026年9月10日 ([幻灯片](https://linxule.com/talks/agentic-ai-and-qualitative-research))
+	- 90分钟工作坊：自动化的边界、与智能体协作的五种方式、多模型现场演示，以及如何从智能体共同编辑的公开维基中观察组织过程
+- <br/>_Generative AI in Research: State of the Art_
+	- 会前圆桌讨论嘉宾，[伦敦文本分析会议 (LTAC)](https://sites.google.com/view/ltac2026/home)，伦敦大学金史密斯学院，2026年9月9日
 - <br/>_Thinking Through AI: Literature Review as Scholarly Practice_
 	- [New Scholars](https://www.youtube.com/@NewScholars) [Generative AI Series](https://www.youtube.com/playlist?list=PLbJ0geV0NuEjz4-eIr5EImLRafrGoltK0)，线上，2026 ([视频](https://linxule.com/talks/thinking-through-ai-01))
 	- 将文献综述视为学术实践：提出三项导向原则，开展跨三种 AI 配置的现场演示与动手实践环节

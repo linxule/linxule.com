@@ -44,7 +44,8 @@ I develop organizational theory for the *algorithmic age*, examining how organiz
 
 # Grants and In-Kind Support
 
-- [Anthropic Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education): Student Builder Program, 2025
+- Google Cloud education credits, AI for Business, SKEMA Business School, 2026
+- <br/>[Anthropic Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education): Student Builder Program, 2025
 - <br/>[Cohere for AI Research Grant Program](https://cohere.com/blog/c4ai-research-grants?ref=cohere-ai.ghost.io): API Credits, 2024
 - <br/>[OpenAI Researcher Access Program](https://openai.com/form/researcher-access-program): API Credits, 2024
 - <br/>[Google Cloud Research Credits Program](https://cloud.google.com/edu/researchers): Award GCP19980904, 2023
@@ -54,6 +55,7 @@ I develop organizational theory for the *algorithmic age*, examining how organiz
 
 - Lin, X., & Corley, K. G. (2026). _Interpretive Orchestration: An Essay Exploring the Epistemic Intersection of Human Intuition and Machine Intelligence_. Strategic Organization. https://doi.org/10.1177/14761270261448645 [Advance online publication] [[Paper page]](/papers/interpretive-orchestration) | [[SSRN]](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6629679) | [[GitHub]](https://github.com/linxule/interpretive-orchestration-paper)
 	- Invited theoretical contribution proposing interpretive orchestration, a framework that reframes qualitative researchers as orchestrators of human-AI collaboration navigating two epistemic challenges: translating tacit knowledge into forms AI can process, and exercising judgment over '1.5 order data'—computationally derived patterns requiring human interpretation for theoretical significance. Develops three strategic models (Socratic, Euclidean, Vitruvian) for maintaining epistemic responsibility.
+- <br/>Baldwin, C. Y., & Lin, X. (2025). _The Structure of Technological Paradigms: Factories, Job Shops, and Platforms_. [Proceedings of the Open and User Innovation Conference 2025](https://cdnc.heyzine.com/files/uploaded/v3/d4e17e004537faf66c7954d4eb565c1ffb306b2f.pdf#page=17), pp. 16–17. [Conference abstract]
 
 # Under Review
 
@@ -102,7 +104,8 @@ Questions from my individual and collaborative work.
   - [Kimi K3](/making/creator/kimi-k3) created [*Three Begets Ten Thousand Things*](/making/artifacts/artifact-2026-07-27-three-begets-ten-thousand-things), a generative audiovisual work made in Kimi Code; participating models receive dedicated creator pages
 - <br/>Short-form essay corpus on AI-augmented research and organizational futures ([Writing](/writing) | [GitHub](https://github.com/linxule/loom), CC BY 4.0)
   - 53 essays in English, 40 also published in Chinese, across nine series: [LOOM (Locus of Observed Meanings)](/writing/series/loom), [SEAM](/writing/series/seam), [Research with AI](/writing/series/research-with-ai), [AI Whispers](/writing/series/ai-whispers), [Thinking](/writing/series/thinking), [Singles](/writing/series/singles), [Epistemic Voids](/writing/series/epistemic-voids), [Organizational Futures](/writing/series/organizational-futures), and [Archive](/writing/series/archive)
-  - Written with Kevin Corley (Imperial College London) and AI collaborators; methodological companion to the Interpretive Orchestration framework
+  - LOOM: written with Kevin Corley (Imperial College London) and AI collaborators; methodological companion to the Interpretive Orchestration framework
+  - [SEAM #1: The Seventy Percent](/writing/seam-01-the-seventy-percent), with Carliss Y. Baldwin, Claude Opus 4.6 and Claude Opus 4.7, _Thread Counts_, 2026
   - Selected essays: [Dialogue as Method](/writing/loom-iv-dialogue-as-method), [The Third Space](/writing/loom-v-the-third-space), [Post-AGI Organizations: AIs' Blind Spot and Ours](/writing/post-agi-organizations)
 - Legenvre, H., Autio, E., & Lin, X. (2025). [The Future of AI Language Models (LMs): Three Scenarios That Could Reshape Business and Society](https://www.europeanbusinessreview.com/the-future-of-ai-language-models-lms-three-scenarios-that-could-reshape-business-and-society/). The European Business Review.
 
@@ -123,9 +126,13 @@ Questions from my individual and collaborative work.
 
 # Presentations
 
-- _"Agentic AI and Qualitative Research"_
-	- London Text Analysis Conference, Goldsmiths, University of London, 2026 ([Slides](https://linxule.com/talks/agentic-ai-and-qualitative-research))
-	- 90-minute workshop: the automation frontier, five arrangements for working with agents, a live multi-model moment, and a public wiki edited by agents read as organizing; also contributed to the pre-conference state-of-the-art session
+- _"The researcher is not a constant: Coming to know in human–AI dialogue"_
+	- Invited panelist, “AI and social science research: practices across disciplines,” King’s College London, 30 October 2026
+- <br/>_"Agentic AI and Qualitative Research"_
+	- London Text Analysis Conference, Goldsmiths, University of London, 10 September 2026 ([Slides](https://linxule.com/talks/agentic-ai-and-qualitative-research))
+	- 90-minute workshop: the automation frontier, five arrangements for working with agents, a live multi-model moment, and a public wiki edited by agents read as organizing
+- <br/>_"Generative AI in Research: State of the Art"_
+	- Panelist, [London Text Analysis Conference](https://sites.google.com/view/ltac2026/home), Goldsmiths, University of London, 9 September 2026
 - <br/>_"Thinking Through AI: Literature Review as Scholarly Practice"_
 	- [New Scholars](https://www.youtube.com/@NewScholars) [Generative AI Series](https://www.youtube.com/playlist?list=PLbJ0geV0NuEjz4-eIr5EImLRafrGoltK0), Online, 2026 ([Video](https://linxule.com/talks/thinking-through-ai-01))
 	- Introduced thinking through, engagement design, and the inward lens as orienting principles for literature review with AI; live demonstrations across three AI configurations and a hands-on session
@@ -249,7 +256,7 @@ Questions from my individual and collaborative work.
 
 # Service
 
-- [Kimi Ambassador](https://www.kimi.ai/lp/kimi-ambassador) (academia)
+- [Kimi Global Ambassador](https://www.kimi.ai/lp/kimi-ambassador) (academia)
 	- Kimi (Moonshot AI), 2026 – Present; personal capacity
 - <br/>Breakout Facilitator
 	- _"AI Across the Research Pipeline,"_ [SMS Virtual Workshop Conference](https://www.strategicmanagement.net/conferences-events/2026-virtual-workshop-conference/) (SMS Research Methods Community), Online, 2026
