@@ -35,17 +35,21 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 
 我致力于发展“算法时代”的组织理论，研究当人类与算法系统共同决定结果时，组织如何进行协调。我的研究问题包括：什么治理机制能够实现有效运作？<span class="accident">什么样的组织形式正在涌现？</span>在实证层面，我研究：(1) 去中心化自治组织 (DAOs) 中的代币治理 (token governance)，识别代币二元性 (token duality)、选择性中心化 (selective centralization) 和结构化透明度 (structured transparency) 等机制；(2) 组织环境中的人机协作 (human-AI collaboration)，揭示协调模式和新兴组织能力；(3) 传统手工艺组织作为历史参照案例。在方法论层面，我开创了SIGNA框架：一种人工智能增强的定性研究方法，在保持诠释深度的同时实现计算规模的分析，适用于组织研究和社会科学研究。
 
-# 奖项与资助
+# 奖项与荣誉
 
 - Mike Wright教授纪念奖，最佳博士论文，管理学与创业学系，帝国理工商学院，2026
+- <br/>ERA:AI Fellowship入围者，2025
 - <br/>[2024年战略管理学会 (SMS) 年会博士生研究论文奖](https://www.strategicmanagement.net/award/sms-annual-conference-phd-paper-prize/)，2024
 	- Lin, X., Hsieh, Y.-Y., & Autio, E. (2024). _Tokens' Dual Role in DAOs: Enabling Collective Governance and Shaping Outcomes_.
-- <br/>[Anthropic Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education): Student Builder Program，2025
+- <br/>[Radical Exchange Foundation](https://www.radicalxchange.org/): 学生奖学金，2019 & 2022
+
+# 研究资助与资源支持
+
+- [Anthropic Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education): Student Builder Program，2025
 - <br/>[Cohere for AI Research Grant Program](https://cohere.com/blog/c4ai-research-grants?ref=cohere-ai.ghost.io): API额度，2024
 - <br/>[OpenAI Researcher Access Program](https://openai.com/form/researcher-access-program): API额度，2024
 - <br/>[Google Cloud Research Credits Program](https://cloud.google.com/edu/researchers): 资助编号GCP19980904，2023
 - <br/>[Gitcoin Grants](https://grants.gitcoin.co/): 第19轮，Metagov治理研究专项，2023
-- <br/>[Radical Exchange Foundation](https://www.radicalxchange.org/): 学生奖学金，2019 & 2022
 
 # 发表论文
 
@@ -73,16 +77,18 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 	- 研究基础设施，使社会科学领域的定性研究者能够分析大规模数据 (2490万字，17.7万份提案)，同时保持诠释严谨性。解决了在计算规模上研究组织现象而不失去理论深度的瓶颈。展示了可迁移性：已应用于组织战略 (AMJ修改中)、DAO治理 (博士论文) 和创业过程。
 	- 获得OpenAI Researcher Access Program资助，2024
 	- 获得Cohere for AI Research Grant Program资助，2024
-	- 获得Google Cloud Research Credits Program资助，2023
-- <br/>daogov: DAO治理协调公开数据集 [数据准备阶段]
-	- 78个去中心化组织，26万条治理讨论，约4030万字的审议和决策记录
+	- Google Cloud Research Credits Program，资助编号GCP19980904，2023
 - <br/>Lin, X. (2025). _Cognitio Emergens: Agency, Dimensions, and Dynamics in Human–AI Knowledge Co-Creation_. [[arXiv预印本]](https://arxiv.org/abs/2505.03105) | [[论文页面]](/papers/cognitio-emergens)
 	- 将人机认识论伙伴关系作为共同进化系统的框架。研究能动性配置、认识论维度和伙伴关系动态，包括研究者失去对其正式认可的知识的诠释控制的条件。
-- <br/>Lin, X. (2025). _AI Organizational Preferences_. [撰写中]
-	- 使用UK AISI的Inspect框架研究大语言模型 (LLMs) 组织认知中的稳定模式。研究前沿模型在推理组织结构时是否表现出一致的内部特征。
-	- ERA:AI Fellowship入围者，2025
-- <br/>Lin, X. (2025). _The Polanyi Inversion: Epistemic Alienation in Human-AI Knowledge Systems_. [为《管理学会评论》_Academy of Management Review_ 撰写中]
-	- 理论化人机知识系统中的认识论异化：当组织能够表达它们无法独立验证的知识——讲述超出其所知的内容——时会发生什么。
+
+# 部分在研课题
+
+以下问题来自我的个人及合作研究。
+
+- **对组织方式的理解。** 大语言模型在建议如何分工协作时，把哪些前提视为理所当然？
+- **AI系统的组织方式。** AI智能体之间如何分工，如何分配决策权？
+- **定性研究中的判断。** 与AI协作如何改变研究者阅读资料时的关注点？在什么情况下，这种协作会促使他们重新审视原有的解释？
+- **波兰尼反转 (The Polanyi Inversion)。** 当组织能说出来的比它所知道的还多时，会发生什么？
 
 # 公共学术
 
@@ -157,10 +163,10 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 
 # 教学经历
 
-- 人机交互与智能体系统 (Human–AI Interaction and Agentic Systems)，SKEMA商学院，2027
+- 人机交互与智能体系统 (Human–AI Interaction and Agentic Systems)，SKEMA商学院，2027 [计划开课]
 	- 授课教师；MS Chef de Projet IA (2027年春季，22学时)，巴黎
 	- 涵盖人机智能体协作流程设计、规则护栏 (harness rules)、评估与溯源门控以及工作坊原型开发
-- 信息系统管理 (Information Systems Management)，SKEMA商学院，2027
+- 信息系统管理 (Information Systems Management)，SKEMA商学院，2027 [计划开课]
 	- 授课教师 (与课程负责人 Michael Lee 共同授课)；入门课程，巴黎
 	- 涵盖业务流程、企业软件 (ERP/CRM/SaaS/IaaS)、人工智能与硬件；课程材料将从零设计，并以课堂流程图绘制和商业智能 (BI) 仪表盘为考核内容
 - 人工智能商业应用 (AI for Business)，SKEMA商学院，2026
@@ -228,7 +234,7 @@ description: "林徐乐 (Xule Lin) — SKEMA人工智能中心助理教授(巴�
 		- 面向AI研究工作流的文档与PDF提取桥接工具 (MIT许可) (约每月830次下载，npm，2026年年中数据)
 - <br/>数据与提示词
 	- daogov：DAO治理协调公开数据集 (准备中)
-		- 78个去中心化组织，26万条治理讨论，约4030万字 (详见“工作论文”)
+		- 78个去中心化组织，26万条治理讨论，约4030万字
 	- [AI Research Prompts](https://github.com/linxule/prompts)
 		- 面向研究用途的认知技术策划提示词库；Lotus Wisdom框架的源起
 - <br/>完整的开源与公开项目作品集：[linxule.com/builds](/builds)

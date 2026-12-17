@@ -1,5 +1,5 @@
 /**
- * Single source of truth for selected working papers & prize research.
+ * Single source of truth for selected manuscripts & prize research.
  *
  * Rendered by:
  * - `src/papers/index.njk` (/papers HTML index)
@@ -27,12 +27,5 @@ export default [
     ref: "Lin, X. (2025 doctoral dissertation, Imperial College London).",
     mdLine: "**Rethinking Organizational Design: Token-Enabled Coordination and Governance Adaptation in DAOs** (2025 doctoral dissertation, Imperial College London) — Winner, 2026 Professor Mike Wright Memorial Prize for Best Doctoral Thesis.",
     llmsSummary: "*Rethinking Organizational Design: Token-Enabled Coordination and Governance Adaptation in DAOs* (Lin, 2025 dissertation — Imperial 2026 Professor Mike Wright Memorial Prize)",
-  },
-  {
-    kicker: "Working manuscript · 2025 ERA:AI Fellowship Finalist",
-    title: "AI Organizational Preferences",
-    ref: "Lin, X. Evaluating how language models reason about authority and organizational structure via AISI Inspect.",
-    mdLine: "**AI Organizational Preferences** (working manuscript) — ERA:AI Fellowship Finalist, 2025.",
-    llmsSummary: "*AI Organizational Preferences* (Lin — 2025 ERA:AI Fellowship Finalist)",
   },
 ];

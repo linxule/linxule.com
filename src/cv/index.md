@@ -34,17 +34,21 @@ seoDescription: "Xule Lin (林徐乐) — Assistant Professor, SKEMA Centre for 
 
 I develop organizational theory for the *algorithmic age*, examining how organizations coordinate when humans and algorithmic systems jointly determine outcomes. My research asks: What governance mechanisms enable effective functioning? <span class="accident">What forms of organizing emerge?</span> Empirically, I investigate: (1) token-based governance in DAOs, identifying mechanisms of token duality, selective centralization, and structured transparency; (2) human-AI collaboration in organizational settings, revealing coordination patterns and emergent organizational capabilities; and (3) traditional craft organizations as historical counterpoints. Methodologically, I pioneer the SIGNA framework: an AI-augmented qualitative approach that preserves interpretive depth while enabling analysis at computational scale, applicable across organizational and social science research.
 
-# Awards and Grants
+# Awards and Honors
 
 - Professor Mike Wright Memorial Prize for Best Doctoral Thesis, Department of Management and Entrepreneurship, Imperial Business School, 2026
+- <br/>ERA:AI Fellowship Finalist, 2025
 - <br/>[2024 Strategic Management Society (SMS) Annual Conference Ph.D. Paper Prize](https://www.strategicmanagement.net/award/sms-annual-conference-phd-paper-prize/)
 	- Lin, X., Hsieh, Y.-Y., & Autio, E. (2024). _Tokens' Dual Role in DAOs: Enabling Collective Governance and Shaping Outcomes_.
-- <br/>[Anthropic Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education): Student Builder Program, 2025
+- <br/>[Radical Exchange Foundation](https://www.radicalxchange.org/): Student Scholarship, 2019 & 2022
+
+# Grants and In-Kind Support
+
+- [Anthropic Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education): Student Builder Program, 2025
 - <br/>[Cohere for AI Research Grant Program](https://cohere.com/blog/c4ai-research-grants?ref=cohere-ai.ghost.io): API Credits, 2024
 - <br/>[OpenAI Researcher Access Program](https://openai.com/form/researcher-access-program): API Credits, 2024
 - <br/>[Google Cloud Research Credits Program](https://cloud.google.com/edu/researchers): Award GCP19980904, 2023
 - <br/>[Gitcoin Grants](https://grants.gitcoin.co/): Round 19, Governance Research Round by Metagov, 2023
-- <br/>[Radical Exchange Foundation](https://www.radicalxchange.org/): Student Scholarship, 2019 & 2022
 
 # Publications
 
@@ -72,16 +76,18 @@ I develop organizational theory for the *algorithmic age*, examining how organiz
 	- Research infrastructure enabling qualitative researchers across social sciences to analyze large-scale data (24.9M words, 177K proposals) while maintaining interpretive rigor. Addresses bottleneck in studying organizational phenomena at computational scale without losing theoretical depth. Demonstrates transferability: applied to organizational strategy (AMJ R&R), DAO governance (dissertation), and entrepreneurial processes.
 	- Grant Recipient, OpenAI Researcher Access Program, 2024
 	- Grant Recipient, Cohere for AI Research Grant Program, 2024
-	- Grant Recipient, Google Cloud Research Credits Program, 2023
-- <br/>daogov: A Public Dataset on DAO Governance Coordination [Data preparation stage]
-	- 78 decentralized organizations, 260K governance discussions, ~40.3 million words of deliberation and decision-making records
+	- Google Cloud Research Credits Program, Award GCP19980904, 2023
 - <br/>Lin, X. (2025). _Cognitio Emergens: Agency, Dimensions, and Dynamics in Human–AI Knowledge Co-Creation_. [[Preprint on arXiv]](https://arxiv.org/abs/2505.03105) | [[Paper page]](/papers/cognitio-emergens)
 	- Framework for human-AI epistemic partnerships as co-evolutionary systems. Examines agency configurations, epistemic dimensions, and partnership dynamics, including conditions where researchers lose interpretive control over knowledge they formally endorse.
-- <br/>Lin, X. (2025). _AI Organizational Preferences_. [Manuscript in preparation]
-	- Using UK AISI's Inspect framework to study stable patterns in LLMs' organizational cognition. Investigates whether frontier models exhibit consistent internal features when reasoning about organizational structure.
-	- ERA:AI Fellowship Finalist, 2025
-- <br/>Lin, X. (2025). _The Polanyi Inversion: Epistemic Alienation in Human-AI Knowledge Systems_. [Manuscript in preparation for Academy of Management Review]
-	- Theorizes epistemic alienation in human-AI knowledge systems: what happens when organizations can articulate knowledge they cannot independently verify, telling more than they know.
+
+# Selected Research in Progress
+
+Questions from my individual and collaborative work.
+
+- **Conceptions of organizing.** When language models propose how to organize work, what do they take for granted?
+- **Organizing AI systems.** How are work and authority divided among AI agents?
+- **Judgment in qualitative research.** How does working with AI change what researchers notice in their data and what leads them to reconsider an interpretation?
+- **The Polanyi Inversion.** What happens when organizations can tell more than they know?
 
 # Public Scholarship
 
@@ -156,10 +162,10 @@ I develop organizational theory for the *algorithmic age*, examining how organiz
 
 # Teaching
 
-- Human–AI Interaction and Agentic Systems, SKEMA Business School, 2027
+- Human–AI Interaction and Agentic Systems, SKEMA Business School, 2027 [Scheduled]
 	- Instructor; MS Chef de Projet IA (Spring 2027, 22 hours), Paris
 	- Covers human–agent workflow design, harness rules, evaluation and provenance gates, and studio prototyping
-- Information Systems Management, SKEMA Business School, 2027
+- Information Systems Management, SKEMA Business School, 2027 [Scheduled]
 	- Instructor (with course lead Michael Lee); intro course, Paris
 	- Covers business processes, enterprise software (ERP/CRM/SaaS/IaaS), AI, and hardware; materials to be designed from scratch, with in-class flowcharting and BI-dashboard assessments
 - AI for Business, SKEMA Business School, 2026
@@ -227,7 +233,7 @@ I develop organizational theory for the *algorithmic age*, examining how organiz
 		- Document and PDF extraction bridge (MIT) for AI research workflows (~830 downloads/month, npm, mid-2026)
 - <br/>Data & Prompts
 	- daogov: Public dataset in preparation on DAO governance coordination
-		- 78 decentralized organizations, 260K governance discussions, ~40.3 million words (see Working Papers)
+		- 78 decentralized organizations, 260K governance discussions, ~40.3 million words
 	- [AI Research Prompts](https://github.com/linxule/prompts)
 		- Curated prompt library of cognitive techniques for research use; origin of the Lotus Wisdom framework
 - <br/>Complete open-source and public-build portfolio: [linxule.com/builds](/builds)

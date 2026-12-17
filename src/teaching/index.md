@@ -27,7 +27,7 @@ items:
 
 courses:
   - title: "Human–AI Interaction and Agentic Systems"
-    meta: "MS Chef de Projet IA · SKEMA Business School · Spring 2027"
+    meta: "MS Chef de Projet IA · SKEMA Business School · Spring 2027 (scheduled)"
     description: "22-hour Paris seminar and studio on designing workflows, supervision rules, and evaluation gates for human–agent collaboration."
 
   - title: "AI for Business"
