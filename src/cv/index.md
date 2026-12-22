@@ -248,6 +248,7 @@ Questions from my individual and collaborative work.
 # Reviewing
 
 - Ad Hoc Reviewer
+	- Organization Science, 2026
 	- Organization Studies, 2026
 	- Strategic Management Society Annual Conference, 2024-Present
 	- Data for Policy, "Decoding the Future: Trustworthy Governance with AI?", London, 2024
